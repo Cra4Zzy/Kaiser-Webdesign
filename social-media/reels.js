@@ -32,18 +32,23 @@ for (const v of videos) {
     v.parentElement.append(b);
     return b;
   }
-  const sound = button('sound');
+  const sound = v.hasAttribute('data-silent') ? null : button('sound');
   const play = button('play');
   function render() {
-    sound.firstChild.textContent = v.muted ? 'Ton an' : 'Ton aus';
-    sound.setAttribute('aria-label', 'Ton für ' + name);
-    sound.setAttribute('aria-pressed', String(!v.muted));
+    if (sound) {
+      sound.firstChild.textContent = v.muted ? 'Ton an' : 'Ton aus';
+      sound.setAttribute('aria-label', 'Ton für ' + name);
+      sound.setAttribute('aria-pressed', String(!v.muted));
+    }
     play.firstChild.textContent = v.paused ? 'Start' : 'Pause';
     play.setAttribute('aria-label', play.textContent + ' – ' + name);
   }
   v.controls = false;
   v.muted = true;
-  sound.onclick = () => {
+  if (!sound) {
+    v.style.cursor = 'pointer';
+    v.addEventListener('click', () => play.click());
+  } else sound.onclick = () => {
     const enable = v.muted;
     videos.forEach(other => { if (other !== v) other.muted = true; });
     v.muted = !enable;
