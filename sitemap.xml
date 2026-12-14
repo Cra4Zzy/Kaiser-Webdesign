@@ -2,6 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.kaiser-webdesign.de/</loc>
-    <lastmod>2026-10-01</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
+  <url><loc>https://www.kaiser-webdesign.de/webanwendungen/</loc></url>
+  <url><loc>https://www.kaiser-webdesign.de/social-media/</loc></url>
 </urlset>
