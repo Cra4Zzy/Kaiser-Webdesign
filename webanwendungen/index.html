@@ -11,44 +11,90 @@
 <link rel="stylesheet" href="../assets/css/brand.css?v=premium-1">
 <link rel="stylesheet" href="../assets/css/leistungen.css?v=abbate-2">
 <style>
-.walk-row{display:grid;grid-template-columns: minmax(0, .8fr) minmax(0,1.2fr);gap:clamp(36px,6vw,120px);align-items:center;padding-block:clamp(54px,6vw,112px);border-top:1px solid #ffffff30}
-.walk-row:nth-child(even){grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
-.walk-row:nth-child(even) figure{order:-1}
-.walk-row h1{font-size:clamp(46px,6vw,108px)}
-.walk-row h2{font-size:clamp(36px,4.2vw,80px)}
-.walk-row p{max-width:42ch}
+body.kw{--accent:#aabaff;background:#101115;color:#faf9f7;color-scheme:dark}
+.kw p{color:#c3c4cf}
+.kw .kw-block{padding-block:clamp(54px,6vw,112px)}
+.kw h1{font-size:clamp(42px,5.25vw,100px)}
+.kw .shell{background:radial-gradient(ellipse at top right,#343553,transparent 58%),#1c1e26;border:1px solid #ffffff25;border-radius:20px;padding:clamp(18px,3vw,48px);box-shadow:0 24px 70px #0003;min-width:0}
+.kw .shell h2,.kw .shell h3{font-size:clamp(26px,2.4vw,40px);margin:18px 0;overflow-wrap:anywhere}
+.kw .shell small,.kw .hint{font:500 14px/1.5 Arial,sans-serif;color:#c5c6d4}
+.kw .shell label{display:grid;gap:7px;margin:15px 0;font-size:15px;color:#dddfea}
+.kw .shell input,.kw .shell select{display:block;width:100%;min-width:0;box-sizing:border-box;font:inherit;font-size:16px;background:#11131b;border:1px solid #ffffff38;color:white;padding:13px;border-radius:8px;accent-color:var(--accent)}
+.kw button{cursor:pointer}
+.kw .actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px}
+.kw .actions button,.kw .tabs button{padding:12px 16px;border:1px solid #ffffff40;border-radius:100px;font-size:15px;line-height:1.35;color:white;background:transparent}
+.kw .actions .next,.kw .tabs [aria-pressed=true]{background:var(--accent);color:#101115;font-weight:600}
+.kw .actions button:hover,.kw .tabs button:hover{border-color:var(--accent)}
+.kw :focus-visible{outline:2px solid #d5dfff;outline-offset:3px}
+.kw [hidden]{display:none!important}
+.meter{display:flex;gap:6px;margin:14px 0 24px}
+.meter i{background:#ffffff20;height:3px;flex:1}
+.meter i.on{background:linear-gradient(90deg,#879fff,#c8afff)}
+#work{scroll-margin:32px}
+#work.phone{max-width:380px;margin:auto;border-radius:34px;border:6px solid #373a46;padding:22px}
+#work.phone:before{content:"";display:block;width:64px;height:5px;border-radius:6px;background:#ffffff50;margin:0 auto 20px}
+#work output{display:block;white-space:pre-line;overflow-wrap:anywhere;line-height:1.6;border-block:1px solid #ffffff30;padding:14px 0}
+.kw .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+.walk-row{display:grid;grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr);gap:4vw;align-items:center;margin-top:34px}
+.kw .walk-row h2{font-size:clamp(28px,3vw,56px)}
+.kw .walk-row p{font-size:clamp(16px,1.15vw,20px)}
+.walk-row figure{margin:0}
 .walk-row figure a{display:block;cursor:zoom-in}
-.walk-row img{width:100%;height:auto;border-radius:12px}
-.walk-row figure span{display:block;text-align:right;font-size:14px;margin-top:12px;color:#c1cdcf}
-.walk-row a:hover span{color:var(--accent)}
+.walk-row img{display:block;width:100%;height:auto;border-radius:12px}
+.walk-row figure span{display:block;text-align:right;font-size:14px;margin-top:10px}
 .ab-dialog form{position:sticky;top:0;left:0;background:#101719}
-.workshop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2vw;margin-top:40px}
-.workshop article{background:#192528;padding:clamp(18px,2vw,42px);display:flex;flex-direction:column;border-radius:14px}
-.workshop h3{font-size:clamp(24px,2.1vw,38px)}
-.workshop p{margin:18px 0 24px;font-size:17px}
-.workshop label{display:flex;gap:12px;align-items:center;min-height:42px}
-.workshop input,.workshop select{background:#101719;border:1px solid #85999b;color:white;padding:8px;width:84px;border-radius:5px;font:inherit;accent-color:var(--accent)}
-.workshop input[type=checkbox]{width:19px;height:19px;margin:0}
-.workshop output{margin-top:auto;padding-top:22px;color:var(--accent);font-size:18px}
-@media(max-width:850px){
-.walk-row,.walk-row:nth-child(even),.workshop{grid-template-columns:1fr;gap:26px}
-.walk-row:nth-child(even) figure{order:0}
-.walk-row h1{font-size:clamp(40px,10vw,70px)}
-.walk-row img{border-radius:8px}
-.ab-dialog img{width:100%;min-width:880px;max-width:none;max-height:none}
-}
-</style></head>
+#costs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+#costs .full{grid-column:1/-1}
+#costs output{display:block;font-size:clamp(21px,2vw,34px);letter-spacing:-.03em;color:var(--accent);margin-bottom:10px}
+@media(max-width:850px){.kw .kw-grid,.walk-row{grid-template-columns:minmax(0,1fr);gap:32px}.ab-dialog img{width:100%;min-width:880px;max-width:none;max-height:none}.kw .tabs button{font-size:14px;padding:11px 13px}.kw h1{font-size:clamp(39px,10vw,70px)}}
+@media(prefers-reduced-motion:no-preference){#work>div:not([hidden]),.walk-row:not([hidden]){animation:appear .24s ease-out}@keyframes appear{from{opacity:.3;transform:translateY(6px)}}}
+</style>
 <body class="kw">
 <header class="wrap kw-head">
 <a href="../"><img src="../assets/img/kaiser-logo-horizontal.png" width="659" height="170" alt="Kaiser Webdesign – Startseite"></a>
 <nav aria-label="Hauptnavigation"><a href="../#arbeiten">Webdesign</a><a href="../webanwendungen/" aria-current="page">Web-Apps</a><a href="../social-media/" >Social Media</a></nav>
 </header>
 <main>
-<div class="wrap" id="lernraum"><section class="walk-row" aria-labelledby="step-start">
+<section class="wrap kw-block kw-grid" id="beispiele">
+<div><span class="kw-label">Individuelle Web-Apps · Dinkelsbühl</span>
+<h1>Dein Betrieb.<br>Deine Abläufe.<br><em>Deine Software.</em></h1>
+<p>Im Büro steht der Auftrag in Excel, die Fotos sind im Chat und der Stundenzettel liegt im Transporter. Ich entwickle Web-Apps, die alles an einem Ort zusammenbringen.</p>
+<p>Probier es aus. Verteile einen Auftrag und wechsle in die Rolle des Monteurs. Am Ende siehst du, was im Büro ankommt.</p>
+<a class="kw-link" href="#firmen">Weitere Einsatzbereiche ↓</a></div>
+<form class="shell" id="work" autocomplete="off">
+<small id="phase" aria-live="polite">DEMO &nbsp; / &nbsp; 01 von 03 · Büro</small>
+<div class="meter" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+<div data-stage><h2 tabindex="-1">Auftrag anlegen</h2>
+<small>Fiktiver Einsatz · Bitte nur Beispieldaten verwenden.</small>
+<label>Kunde<input id="client" required maxlength="54" pattern=".*\S.*" value="Hotel Lindenhof"></label>
+<label>Aufgabe<input id="job" required maxlength="90" pattern=".*\S.*" value="Waschbecken im Gästezimmer abdichten"></label>
+<label>Einsatz zuweisen<select id="worker"><option>Jonas Berger</option><option>Lea König</option><option>Sam Weber</option></select></label>
+<div class="actions"><button class="next">Auftrag anlegen &amp; mobil öffnen →</button></div></div>
+<div data-stage hidden><h2 tabindex="-1">Mein Einsatz</h2><output id="handover"></output>
+<label>Arbeitszeit in Minuten<input type="number" id="minutes" required min="1" max="1440" value="75" inputmode="numeric"></label>
+<label>Material<input id="material" maxlength="80" value="2 Dichtungen"></label>
+<div class="actions"><button type="button" data-back>Zurück</button><button class="next">Bericht erstellen →</button></div></div>
+<div data-stage hidden><h2 tabindex="-1">Einsatzbericht</h2><output id="report"></output>
+<p class="hint">Damit liegen dem Büro Arbeitszeit und Material für die Abrechnung vor. In dieser Demo bleiben alle Angaben im Browser.</p>
+<div class="actions"><button type="button" data-back>Bearbeiten</button><button type="button" class="next" id="restart">Neu starten ↻</button></div>
+<a class="kw-link" href="../?thema=app#kontakt">Eigenen Ablauf besprechen ↗</a></div>
+</form></section>
+<section class="wrap kw-block" id="firmen">
+<span class="kw-label">Mögliche Anwendungen für dein Unternehmen</span><h2>Was kostet dein Team<br><em>jeden Tag Zeit?</em></h2>
+<div class="ab-cases"><details open><summary><span>01 / Handwerk</span><strong>Aufträge planen</strong></summary><div><h3>Wer fährt morgen zu welchem Kunden?</h3><p>Das Büro legt den Auftrag an und weist ihn einem Team zu. Vor Ort ergänzt das Team Fotos, Arbeitszeit und Material. Im Büro liegt anschließend der vollständige Einsatzbericht vor.</p></div></details>
+<details ><summary><span>02 / Geräteservice</span><strong>Prüffristen verfolgen</strong></summary><div><h3>Welche Geräte sind als Nächstes dran?</h3><p>Eine Liste sortiert Geräte nach Fälligkeit. Beim Termin öffnet der Prüfer die passende Checkliste, dokumentiert Mängel und erstellt ein PDF. Das Protokoll bleibt beim Gerät hinterlegt.</p></div></details>
+<details ><summary><span>03 / Vertrieb</span><strong>Anfragen sortieren</strong></summary><div><h3>Bei welchem Angebot lohnt sich heute ein Anruf?</h3><p>Deine Mitarbeiter filtern Anfragen nach Region, Bearbeitungsstand oder Wiedervorlage. Beim nächsten Anruf sehen sie direkt das letzte Angebot und die vereinbarten Schritte.</p></div></details>
+<details ><summary><span>04 / Personal</span><strong>Nachweise verwalten</strong></summary><div><h3>Wem fehlt noch eine Unterweisung?</h3><p>Eine Übersicht zeigt pro Standort, welche Nachweise auslaufen. Verantwortliche planen die nächste Schulung und sehen danach, welche Mitarbeitenden noch fehlen.</p></div></details>
+<details><summary><span>05 / Lager</span><strong>Material nachbestellen</strong></summary><div><h3>Reicht das Material für morgen?</h3><p>Das Team bucht Entnahmen direkt am Regal. Sobald der Mindestbestand unterschritten ist, landet der Artikel mit der fehlenden Menge auf der Bestellliste.</p></div></details>
+<details><summary><span>06 / Individuelle Abläufe</span><strong>Systeme verbinden</strong></summary><div><h3>Welche Daten tippst du zweimal ein?</h3><p>Eine Web-App kann Anfragen von deiner Website übernehmen und nach Prüfung an dein bestehendes System übergeben. Welche Schnittstellen verfügbar sind, klären wir vorab.</p></div></details></div>
+</section>
+<section class="wrap kw-block" id="lernraum"><span class="kw-label" id="abbate">Kundenprojekt · Fahrschule Abbate</span><h2>Vom ersten Login<br><em>bis zum Zertifikat.</em></h2>
+<div class="tabs" role="group" aria-label="Ansicht auswählen"><button>Start</button><button>Lernen</button><button>Lernstand</button><button>Theorieprüfung</button><button>Schulungspass</button><button>Verwaltung</button></div>
+<section class="walk-row" aria-labelledby="step-start">
 <div><span class="kw-label">Fahrschule Abbate / 01 &nbsp; Start</span>
-<h1 id="step-start">Software für <em>deinen Betrieb.</em></h1>
-<p>Für die Fahrschule Abbate habe ich eine Web-App entwickelt, in der Teilnehmende lernen und das Büro die Nachweise verwaltet. Gleich nach dem Anmelden können sie weiterüben oder zur Theorieprüfung wechseln.</p><a class="kw-link" href="#firmen">Beispiele für Firmen ↓</a></div>
-<figure><a href="../assets/img/abbate-start.webp" aria-label="Start vergrößern"><img src="../assets/img/abbate-start.webp" alt="Einstieg ins Gabelstaplertraining" width="1420" height="678" fetchpriority="high"><span>Vergrößern ↗</span></a></figure></section>
+<h2 id="step-start">Ein Zugang für <em>den ganzen Kurs.</em></h2>
+<p>Für die Fahrschule Abbate habe ich eine Web-App entwickelt, in der Teilnehmende lernen und das Büro die Nachweise verwaltet. Gleich nach dem Anmelden können sie weiterüben oder zur Theorieprüfung wechseln.</p></div>
+<figure><a href="../assets/img/abbate-start.webp" aria-label="Start vergrößern"><img src="../assets/img/abbate-start.webp" alt="Einstieg ins Gabelstaplertraining" width="1420" height="678" loading="lazy"><span>Vergrößern ↗</span></a></figure></section>
 <section class="walk-row" aria-labelledby="step-kurse">
 <div><span class="kw-label">Abbate / 02 &nbsp; Lernen</span>
 <h2 id="step-kurse">Die nächste Frage <em>passt zum Lernstand.</em></h2>
@@ -69,28 +115,26 @@
 <h2 id="step-nachweis">Was habe ich <em>schon absolviert?</em></h2>
 <p>Der persönliche Schulungspass sammelt bestätigte Schulungen, Unterweisungen und Prüfungen. Hier siehst du ein neues Konto vor dem ersten Eintrag. Übungsrunden bleiben im Lernverlauf.</p></div>
 <figure><a href="../assets/img/abbate-nachweis.webp" aria-label="Schulungspass vergrößern"><img src="../assets/img/abbate-nachweis.webp" alt="Schulungspass vor dem ersten bestätigten Nachweis" width="1112" height="470" loading="lazy"><span>Vergrößern ↗</span></a></figure></section>
-<section class="walk-row" id="abbate" aria-labelledby="step-buero">
+<section class="walk-row" aria-labelledby="step-buero">
 <div><span class="kw-label">Abbate / 06 &nbsp; Verwaltung</span>
 <h2 id="step-buero">Ergebnisse und <em>Nachweise.</em></h2>
 <p>Das Büro findet Teilnehmende über die Personen- oder Firmensuche und sieht, welche Unterweisungen in den nächsten 30 Tagen anstehen.</p><p>Über „Prüfungsergebnisse“ und „Zertifikate &amp; Abschlüsse“ kann das Team Ergebnisse einsehen und Zertifikate als PDF prüfen oder per E-Mail verschicken.</p></div>
-<figure><a href="../assets/img/abbate-buero.webp?v=demo06" aria-label="Verwaltung vergrößern"><img src="../assets/img/abbate-buero.webp?v=demo06" alt="Teilnehmerverwaltung mit anonymisiertem Beispielkonto" width="1496" height="846" loading="lazy"><span>Beispieldaten · Vergrößern ↗</span></a></figure></section></div>
-<section class="wrap kw-block" id="firmen">
-<span class="kw-label">Mögliche Anwendungen für dein Unternehmen</span><h2>Was kostet dein Team<br><em>jeden Tag Zeit?</em></h2>
-<div class="ab-cases"><details open><summary><span>01 / Handwerk</span><strong>Aufträge planen</strong></summary><div><h3>Wer fährt morgen zu welchem Kunden?</h3><p>Das Büro legt den Auftrag an und weist ihn einem Team zu. Vor Ort ergänzt das Team Fotos, Arbeitszeit und Material. Im Büro liegt anschließend der vollständige Einsatzbericht vor.</p></div></details>
-<details ><summary><span>02 / Geräteservice</span><strong>Prüffristen verfolgen</strong></summary><div><h3>Welche Geräte sind als Nächstes dran?</h3><p>Eine Liste sortiert Geräte nach Fälligkeit. Beim Termin öffnet der Prüfer die passende Checkliste, dokumentiert Mängel und erstellt ein PDF. Das Protokoll bleibt beim Gerät hinterlegt.</p></div></details>
-<details ><summary><span>03 / Vertrieb</span><strong>Anfragen sortieren</strong></summary><div><h3>Bei welchem Angebot lohnt sich heute ein Anruf?</h3><p>Deine Mitarbeiter filtern Anfragen nach Region, Bearbeitungsstand oder Wiedervorlage. Beim nächsten Anruf sehen sie direkt das letzte Angebot und die vereinbarten Schritte.</p></div></details>
-<details ><summary><span>04 / Personal</span><strong>Nachweise verwalten</strong></summary><div><h3>Wem fehlt noch eine Unterweisung?</h3><p>Eine Übersicht zeigt pro Standort, welche Nachweise auslaufen. Verantwortliche planen die nächste Schulung und sehen danach, welche Mitarbeitenden noch fehlen.</p></div></details></div>
-</section>
-<section class="wrap kw-block" id="beispiele">
-<span class="kw-label">Zum Ausprobieren / Beispieldaten</span>
-<h2>Drei kleine Helfer <em>für den Alltag.</em></h2>
-<div class="workshop">
-<article><h3>Material bestellen</h3><p>Wie viel fehlt bis zum Sollbestand von 50 Stück?</p><label>Auf Lager <input type="number" min="0" step="1" value="18" id="stock"></label><output for="stock" id="order">32 Stück nachbestellen</output></article>
-<article><h3>Schichten planen</h3><p>Wie viele Plätze sind in der Frühschicht noch frei?</p><label>Eingeteilt <select id="team"><option >2</option><option >3</option><option selected>4</option><option >5</option><option >6</option></select></label><output for="team" id="slots">2 von 6 Plätzen frei</output></article>
-<article><h3>Fahrzeug übergeben</h3><p>Was fehlt noch für die Rückgabe des Mietwagens?</p><label><input type="checkbox" checked> Kilometerstand erfasst</label><label><input type="checkbox"> Fotos hinterlegt</label><output id="fleet">1 Punkt offen</output></article>
-</div></section>
-<section class="wrap kw-block kw-grid"><div><span class="kw-label">Dein Projekt</span><h2>Zeig mir einen <em>typischen Auftrag.</em></h2></div>
-<div><p>Erzähl mir, wer den Auftrag annimmt, welche Daten unterwegs gebraucht werden und was am Ende beim Kunden ankommen soll. Daraus skizziere ich den Ablauf und schlage dir vor, welche Funktionen sich für die erste Version lohnen.</p><a class="kw-link" href="../?thema=app#kontakt">Firmenprogramm besprechen <span aria-hidden="true">↗</span></a></div></section>
+<figure><a href="../assets/img/abbate-buero.webp?v=demo06" aria-label="Verwaltung vergrößern"><img src="../assets/img/abbate-buero.webp?v=demo06" alt="Teilnehmerverwaltung mit anonymisiertem Beispielkonto" width="1496" height="846" loading="lazy"><span>Beispieldaten · Vergrößern ↗</span></a></figure></section></section>
+<section class="wrap kw-block kw-grid" id="aufwand">
+<div><span class="kw-label">Aufwand einschätzen</span><h2>Wie viel Zeit steckt <em>in der Routine?</em></h2>
+<p>Denk an eine Aufgabe wie das Übertragen von Stundenzetteln. Schätze, wie viele Minuten sie pro Person und Tag kostet und welcher Anteil entfallen könnte.</p>
+<p class="hint">Das Beispiel bewertet frei werdende Arbeitszeit mit deinem Stundensatz. Die tatsächliche Ersparnis hängt vom Ablauf ab. Entwicklung und Betrieb der App sind nicht eingerechnet.</p></div>
+<div class="shell" id="costs">
+<label>Personen<input type="number" min="1" max="100000" value="5" required></label>
+<label>Minuten pro Person und Tag<input type="number" min="1" max="1440" value="30" required></label>
+<label>Stundenkosten (€)<input type="number" min="0" max="100000" step="0.01" value="35" required></label>
+<label>Arbeitstage im Jahr<input type="number" min="1" max="366" value="220" required></label>
+<label class="full"><span>Davon vermeidbar · <b id="pct">40 %</b></span><input type="range" min="0" max="100" value="40"></label>
+<div class="full"><output id="result"></output><small id="annual"></small></div></div></section>
+<section class="wrap kw-block kw-grid"><div><span class="kw-label">Dein Projekt</span><h2>Welcher Schritt <em>hält euch auf?</em></h2></div>
+<div><p>Erzähl mir, wo dein Team heute Daten doppelt einträgt oder auf Rückmeldungen wartet. Ich skizziere mit dir eine erste Lösung und wir legen fest, welche Funktionen ihr zum Start braucht.</p>
+<p>Den ersten Entwurf testet ihr an einem typischen Fall. Nach eurem Feedback entwickle ich die Anwendung, richte sie mit euch ein und begleite euch auf Wunsch bei Wartung und Erweiterungen.</p>
+<a class="kw-link" href="../?thema=app#kontakt">Web-App besprechen ↗</a></div></section>
 </main>
 <dialog class="ab-dialog" aria-label="Vergrößerte App-Ansicht"><form method="dialog"><button>Schließen ×</button></form><img alt=""></dialog>
 <footer class="wrap kw-foot"><a href="../">← Kaiser Webdesign</a><nav aria-label="Rechtliches"><a href="../impressum/">Impressum</a><a href="../datenschutz/">Datenschutz</a></nav></footer>
@@ -105,18 +149,53 @@ document.querySelectorAll('.walk-row figure a').forEach(link=>link.addEventListe
  zoom.showModal();
  zoom.scrollLeft=0;zoom.scrollTop=0;
 }));
-const example=document.querySelector('.workshop');
-function recalc(){
- const input=example.querySelector('#stock');
- const qty=input.valueAsNumber;
- example.querySelector('#order').textContent=!Number.isInteger(qty)||qty<0?'Bitte eine ganze Zahl ab 0 eingeben':qty>=50?'Vorrat ausreichend':(50-qty)+' Stück nachbestellen';
- const free=6-Number(example.querySelector('#team').value);
- example.querySelector('#slots').textContent=free===0?'Schicht vollständig besetzt':free===1?'1 von 6 Plätzen frei':free+' von 6 Plätzen frei';
- const left=example.querySelectorAll('input[type=checkbox]:not(:checked)').length;
- example.querySelector('#fleet').textContent=['Rückgabe vollständig','1 Punkt offen','2 Punkte offen'][left];
+const byId=id=>document.getElementById(id);
+const work=byId('work'), stages=[...work.querySelectorAll('[data-stage]')];
+let stage=0;
+function step(n){
+ stage=n;
+ stages.forEach((section,i)=>{
+  section.hidden=i!==n;
+  section.querySelectorAll('input,select,button').forEach(el=>el.disabled=i!==n);
+ });
+ work.querySelectorAll('i').forEach((el,i)=>el.classList.toggle('on',i<=n));
+ work.classList.toggle('phone',n===1);
+ byId('phase').textContent='DEMO / 0'+(n+1)+' von 03 · '+['Büro','Mobil','Büro'][n];
+ const brief=[byId('client').value,byId('job').value,'Zugewiesen an '+byId('worker').value].join('\n');
+ byId('handover').textContent=brief;
+ byId('report').textContent=brief+'\n\nArbeitszeit · '+byId('minutes').value+' Minuten\nMaterial · '+(byId('material').value.trim()||'Kein Material');
+
 }
-example.addEventListener('input',recalc);
-recalc();
+function change(n){step(n);stages[n].querySelector('h2').focus({preventScroll:true});work.scrollIntoView({block:'nearest'})}
+work.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();work.requestSubmit()}});
+work.addEventListener('submit',e=>{e.preventDefault();if(stage<2)change(stage+1)});
+work.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>change(stage-1));
+byId('restart').onclick=()=>{work.reset();change(0)};
+step(0);
+const slides=[...document.querySelectorAll('.walk-row')], picks=[...document.querySelectorAll('.tabs button')];
+function showSlide(n){
+ slides.forEach((s,i)=>s.hidden=n!==i);
+ picks.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
+}
+picks.forEach((b,i)=>b.onclick=()=>showSlide(i));
+function syncHash(){
+ const n=slides.findIndex(s=>s.querySelector('h2').id===location.hash.slice(1));
+ if(n>=0){showSlide(n);byId('lernraum').scrollIntoView()}
+}
+showSlide(0);syncHash();window.addEventListener('hashchange',syncHash);
+const fields=[...byId('costs').querySelectorAll('input')];
+const format=n=>n.toLocaleString('de-DE',{maximumFractionDigits:2});
+function calculate(){
+ const [people,minutes,rate,days,share]=fields.map(el=>el.valueAsNumber);
+ byId('pct').textContent=share+' %';
+ if(fields.some(el=>!el.validity.valid)){
+  byId('result').textContent='Bitte prüfe die Eingaben.';
+  byId('annual').textContent='';return;
+ }
+ const hours=people*minutes*days/60, free=hours*share/100;
+ byId('result').textContent=format(free)+' Std. frei pro Jahr · Gegenwert '+format(free*rate)+' €';
+ byId('annual').textContent='Gesamtaufwand pro Jahr · '+format(hours)+' Std. / '+format(hours*rate)+' €';
+}
+byId('costs').addEventListener('input',calculate);calculate();
 zoom.addEventListener('click',event=>{if(event.target===zoom)zoom.close()});
-</script>
-</body></html>
+</script></body></html>
