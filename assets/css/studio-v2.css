@@ -1,0 +1,148 @@
+/* Kaiser Website Studio – interface only. Keep the example site independent. */
+#konfigurator.configurator{
+ --ui-ink:#f6f7fa;--ui-muted:#bebfc2;--ui-line:#3f4043;--ui-accent:#b38aff;
+ --ui-soft:#242528;--ui-selected:#272432;--surface:#18191c;
+ background:radial-gradient(ellipse at 78% 40%,#292a2d,transparent 58%),#101114;
+ padding-block:clamp(48px,6vw,96px);color:var(--ui-ink)
+}
+#konfigurator .section-kicker{display:none}
+#konfigurator .config-intro{margin-bottom:32px;align-items:end}
+#konfigurator .config-intro .eyebrow{color:var(--ui-accent)}
+#konfigurator .config-intro h2 em{color:#b38aff;font:italic 1.04em/1 Georgia,serif;letter-spacing:-.055em}
+#konfigurator #config-workbench{color-scheme:dark;background:var(--surface);border:1px solid #47484b;box-shadow:0 24px 70px #0003;border-radius:18px}
+#konfigurator #config-workbench .config-bar{min-height:0;padding:14px 22px!important;background:#1d1e21;border-bottom:1px solid var(--ui-line)}
+#konfigurator .studio-identity .studio-icon{background:var(--ui-accent);color:#212225;border-radius:50%;box-shadow:none}
+#konfigurator .studio-identity small,#konfigurator .studio-status{color:var(--ui-muted)}
+#konfigurator .studio-status i{background:var(--ui-accent);box-shadow:0 0 12px #f9fafd77}
+#konfigurator #config-workbench .config-steps{background:#191a1d!important;padding:0;gap:0;border-bottom:1px solid var(--ui-line)}
+#konfigurator #config-workbench .config-steps button{
+ background:transparent!important;color:#cbcccf!important;border:0!important;border-bottom:2px solid transparent!important;box-shadow:none!important;border-radius:0;min-height:62px;padding:12px!important;justify-content:center;transition:background .22s,color .22s
+}
+#konfigurator #config-workbench .config-steps button:hover{background:#28292c!important}
+#konfigurator #config-workbench .config-steps button[aria-current]{background:linear-gradient(0deg,#f8f9fc14,transparent)!important;border-bottom-color:var(--ui-accent)!important;color:var(--ui-accent)!important}
+#konfigurator #config-workbench .config-steps .step-number{background:transparent!important;color:inherit!important;border:1px solid #5f6063!important;border-radius:50%;width:28px;height:28px}
+#konfigurator #config-workbench .config-steps [aria-current] .step-number{background:var(--ui-accent)!important;color:#1f2023!important}
+#konfigurator #config-workbench .config-steps small{display:none}
+#konfigurator #config-workbench .config-grid{background:#131417}
+#konfigurator #config-workbench .config-controls{background:var(--surface);align-self:stretch}
+#konfigurator #config-workbench .config-panel-title{padding:24px 0 18px}
+#konfigurator #config-panel .config-panel-title>span{color:var(--ui-accent)}
+#konfigurator #config-panel :is(label,b,h3,h4,legend,.config-counter strong,.config-receipt strong,.config-scope){color:var(--ui-ink)}
+#konfigurator #config-panel :is(p,small,.config-hint,.extra-description,.extra-dependency,.config-summary-meta,.config-reset,.config-field>span){color:var(--ui-muted)}
+#konfigurator #config-panel :is(button,input:not([type=color],[type=checkbox],[type=radio]),select,textarea,.extra-item,.config-page-control,.config-receipt,.brand-customizer,.content-help,.config-summary-meta,.config-scope,.config-hint,.extra-quantity,.config-counter),
+#konfigurator #config-workbench :is(#config-expand,#preview-show,#preview-close,.preview-tools>div,.preview-structure-tools button,.preview-outline,.preview-outline summary,.section-map,.section-map button){
+ background:#232427!important;color:#f2f3f6!important;border-color:#4a4b4e!important;box-shadow:none!important
+}
+#konfigurator #config-panel input::placeholder{color:#a9aaad}
+#konfigurator #config-panel input{accent-color:var(--ui-accent)}
+#konfigurator #config-panel :is(button:hover,select:hover,input:focus,.extra-item:hover){border-color:#b38aff!important}
+#konfigurator #config-panel :is(button[aria-pressed=true],.extra-item.chosen),#konfigurator #config-preview :is(.section-map button,.preview-structure-tools button)[aria-pressed=true]{
+ background:#272432!important;color:var(--ui-accent)!important;border-color:#b38aff!important;box-shadow:inset 0 0 0 1px #b38aff!important
+}
+#konfigurator #config-panel :is(.goal-rec,.extra-count,.extra-item b em,.config-warning,.receipt-total,.config-receipt li,.content-help summary,.config-toggle){background:#272432;color:#f1f2f5;border-color:#56575a}
+#konfigurator #config-back{color:var(--ui-muted)}
+#konfigurator #config-workbench :is(#config-next,.config-totalbar>button,.preview-tools button[aria-pressed=true],#config-panel .config-secondary){
+ background:var(--ui-accent)!important;color:#1f2023!important;border-color:transparent!important;box-shadow:none!important;border-radius:8px;transition:filter .2s
+}
+#konfigurator #config-workbench :is(#config-next,.config-totalbar>button):hover{filter:brightness(1.09)}
+#konfigurator #config-preview{background:radial-gradient(ellipse at 55% 40%,#37383b,transparent 74%),#131417!important;padding:20px!important}
+#konfigurator #config-preview :is(.preview-tools>span>b,.preview-outline summary>span,.section-map button>span){color:var(--ui-ink)!important}
+#konfigurator #config-preview :is(.preview-tools small,.preview-caption,.preview-caption span,.preview-structure-tools>span,.preview-outline small,.preview-tool-indicator){color:var(--ui-muted)!important}
+#konfigurator #config-preview .preview-tools button[aria-pressed=false]{background:transparent;color:#e5e6e9!important}
+#konfigurator #config-preview .preview-tools{margin-bottom:12px}
+#konfigurator #config-preview .preview-stage{color-scheme:light;background:transparent;border-radius:10px}
+#konfigurator #config-preview .preview-site{box-shadow:0 14px 35px #0004}
+#konfigurator #config-preview .preview-outline{margin:10px 0 0}
+#konfigurator #config-preview .preview-outline summary{padding:10px 14px!important;min-height:42px}
+#konfigurator #config-preview .preview-outline summary small{display:none}
+#konfigurator #config-preview .preview-structure-tools{margin:10px 0 0}
+#konfigurator #config-workbench .config-totalbar{background:#1d1e21fc;border-color:#48494c;padding:14px 24px!important;box-shadow:0 -8px 26px #0002}
+#konfigurator #config-workbench .config-totalbar :is(small,p,div>span){color:var(--ui-muted)}
+#konfigurator #config-workbench .config-totalbar strong{color:#fbfcff;font-size:28px!important;margin:2px 0}
+#konfigurator #config-workbench .config-totalbar>button span{color:inherit}
+#konfigurator #config-workbench :focus-visible{outline:2px solid var(--ui-accent);outline-offset:3px}
+@media(min-width:851px){
+ #konfigurator #config-workbench .config-grid{grid-template-columns:clamp(340px,31vw,460px) minmax(0,1fr)}
+ #konfigurator #config-preview .preview-stage{height:clamp(340px,54vh,680px)!important;min-height:0!important}
+}
+@media(max-width:950px){
+ #konfigurator #config-packages .package-card{padding:14px!important}
+ #konfigurator #config-packages .package-price{font-size:17px!important}
+ #konfigurator #config-packages .package-scope *{font-size:12px!important}
+}
+@media(max-width:850px){
+ #konfigurator #config-workbench .config-steps button{padding:10px 1px!important;gap:5px}
+ #konfigurator #config-workbench .config-steps button>span:last-child{font-size:clamp(10px,2.7vw,12px);letter-spacing:-.03em}
+ #konfigurator #config-preview{padding:14px!important}
+ #konfigurator #config-workbench .config-bar{padding:12px 16px!important}
+ #konfigurator #config-workbench .studio-status{display:none}
+ #konfigurator #config-workbench .config-totalbar{padding:16px!important}
+ #konfigurator #config-packages{grid-template-columns:1fr}
+ #konfigurator .config-intro{gap:16px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #konfigurator #config-panel>.config-panel-title,#konfigurator #config-panel>.config-field{animation:kaiserPanelIn .26s ease-out}
+ @keyframes kaiserPanelIn{from{opacity:.45;transform:translateY(5px)}to{opacity:1;transform:none}}
+}
+#konfigurator #config-panel :is(.config-field,.config-receipt>div,.config-summary-meta span,.extra-description summary,.config-page-control>div>span,.config-counter span,.content-check span,.config-scope li){color:#d5d6d9}
+#konfigurator #config-panel .config-hint{background:transparent!important;color:var(--ui-muted)!important}
+#konfigurator #config-panel select option{background:#232427;color:white}
+#konfigurator #config-workbench .preview-outline .outline-toggle{background:transparent;color:var(--ui-accent)}
+#konfigurator #config-packages .package-pick:focus-visible{outline:2px solid var(--ui-accent);outline-offset:4px}
+#konfigurator #config-packages .package-pick{cursor:pointer;width:100%}
+#konfigurator #config-packages .package-check{color:#ebecef;border-color:#909194}
+#konfigurator #config-packages .is-selected .package-check{color:#1f2023;background:var(--ui-accent)}
+#konfigurator #config-workbench .preview-caption{margin-top:12px}
+#konfigurator #config-preview .preview-stage{color:#1f2023}
+
+#konfigurator.configurator{background:#101113;color:#f8faf9;padding-block:clamp(42px,5vw,88px);border-block:1px solid #ffffff21;--ui-accent:#b38aff;--surface:#101113;--ui-line:#343538}
+#konfigurator .config-intro{display:grid;grid-template-columns:1.2fr 1fr;gap:6vw;align-items:end;margin-bottom:clamp(28px,3vw,54px)}
+#konfigurator .config-intro #config-title{font:400 clamp(44px,5.25vw,96px)/1 'Kaiser Sans',Arial,sans-serif;letter-spacing:-.055em}
+#konfigurator .config-intro #config-title em{font:inherit;letter-spacing:inherit;color:var(--kaiser-violet)}
+#konfigurator .config-intro .eyebrow{color:#aaaab1;margin-bottom:18px}
+#konfigurator .config-intro>p{font-size:clamp(17px,1.25vw,23px);line-height:1.5;color:#c9c9ce;max-width:42ch}
+#konfigurator #config-workbench{border:0;border-radius:0;box-shadow:none;background:none;scroll-margin-top:12px}
+#konfigurator #config-workbench .config-bar{display:none!important}
+#konfigurator #config-workbench .config-steps{background:none!important;border-top:1px solid #39393e}
+#konfigurator #config-workbench .config-steps button{justify-content:flex-start;background:none!important;padding-left:0!important}
+#konfigurator #config-workbench .config-steps button[aria-current]{background:none!important}
+#konfigurator #config-workbench .config-steps button .step-number{border:none!important;background:none!important;color:inherit!important;font-size:12px}
+#konfigurator #config-workbench .config-grid{background:transparent;gap:3vw;padding:26px 0}
+#konfigurator #config-workbench .config-controls{padding:0!important;border:none}
+#konfigurator #config-preview{padding:0!important;background:none!important;top:92px}
+#konfigurator #config-workbench .config-totalbar{background:#131416;box-shadow:none;border-block:1px solid #37383b;padding:15px 8px!important}
+#konfigurator #config-workbench :is(#config-next,.config-totalbar>button,.preview-tools button[aria-pressed=true]){background:#f6f6f8!important;color:#141418!important;border-radius:100px}
+#konfigurator #config-panel :is(input[type=text],input#config-name,select){border:0!important;border-bottom:1px solid #56575e!important;background:transparent!important;border-radius:0;padding-left:0!important}
+#konfigurator #config-panel .config-panel-title>span,#konfigurator #config-panel .config-panel-title p{display:none}
+#konfigurator #config-panel .config-panel-title h3{margin:0;font-size:28px!important}
+#konfigurator #config-panel .config-field{margin-bottom:20px}
+#konfigurator #config-panel .goal-choices button{border-radius:8px}
+#config-packages .plan-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#config-packages .plan-row button{display:grid;gap:5px;text-align:left;background:#1a1b1e;border:1px solid #303135;border-radius:7px;padding:12px 9px;color:white;font:500 15px/1.2 'Kaiser Sans',Arial;cursor:pointer}
+#config-packages .plan-row button small{font-size:12px;color:#c0c1c6}
+#config-packages .plan-row button[aria-pressed=true]{border-color:#b38aff;color:#ceb5ff;background:#211e29}
+#config-packages .plan-note{font-size:13px;color:#bcbcc3;border-bottom:1px solid #343539;padding:14px 0;line-height:1.5}
+#config-packages .plan-note summary{cursor:pointer}
+#config-packages .plan-note ul{padding:12px 16px}
+#konfigurator #config-preview .preview-stage{border:1px solid #36373c;border-radius:10px;overflow:hidden}
+#konfigurator #config-preview .preview-tools{min-height:44px}
+#konfigurator #config-preview .preview-tools>div{border-radius:100px;padding:3px}
+#konfigurator #config-preview .preview-tools button{border-radius:100px}
+#konfigurator #config-preview .preview-outline summary,#konfigurator #config-preview .preview-outline,#konfigurator #config-preview .preview-structure-tools button{background:transparent!important;border:0!important;padding-left:0!important}
+#konfigurator #config-preview .preview-outline{border-top:1px solid #ffffff26!important}
+#konfigurator #config-preview .preview-outline summary>span{font-size:14px}
+#konfigurator .config-footnote{color:#aaaab2}
+@media(max-width:850px){
+#konfigurator .config-intro{grid-template-columns:1fr;gap:16px}
+#konfigurator #config-workbench .config-steps button{justify-content:center}
+#konfigurator #config-workbench .config-grid{gap:0}
+#konfigurator #config-preview{top:auto;padding-bottom:22px!important}
+#konfigurator #config-workbench #preview-show{margin:0 0 22px;width:100%}
+}
+
+#configuration-attached button+button{margin-inline-start:16px}
+#konfigurator #config-packages .plan-row button:focus-visible{outline:2px solid #b38aff;outline-offset:2px}
+#konfigurator #config-packages .plan-row button{min-width:0;padding-inline:clamp(4px,1vw,10px)}
+#konfigurator #config-packages .plan-row button small{white-space:nowrap}
+#konfigurator #config-preview .preview-stage{min-width:0}
+@media(max-width:390px){#config-packages .plan-row button{font-size:13px}#config-packages .plan-row button small{font-size:11px}}
