@@ -10,7 +10,16 @@
 <link rel="stylesheet" href="../assets/css/studio.css?v=static-previews-20261112-1">
 <link rel="stylesheet" href="../assets/css/brand.css?v=premium-1">
 <link rel="stylesheet" href="../assets/css/leistungen.css?v=abbate-2">
-</head>
+<style>
+#lernraum .ab-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#lernraum .ab-switch button{padding:9px 3px;font-size:clamp(13px,1vw,16px);min-height:44px}
+#lernraum .ab-open{background:#f6f7f9}
+#lernraum .ab-open img{aspect-ratio:1.67;object-fit:contain}
+#lernraum figcaption small{font-variant-numeric:tabular-nums}
+#lernraum p{max-width:62ch;line-height:1.55}
+.ab-dialog form{position:sticky;top:0;background:#101719}
+@media(max-width:500px){#lernraum .ab-switch{grid-template-columns:repeat(2,1fr)}#lernraum figcaption small{font-size:12px}.ab-dialog img{width:100%;min-width:880px;max-width:none;max-height:none}.ab-dialog form{left:0}}
+</style></head>
 <body class="kw">
 <header class="wrap kw-head">
 <a href="../"><img src="../assets/img/kaiser-logo-horizontal.png" width="659" height="170" alt="Kaiser Webdesign – Startseite"></a>
@@ -22,23 +31,32 @@
 <h1>Software für <em>deinen Betrieb.</em></h1>
 <p>Du planst Aufträge in Excel, sammelst Fotos per WhatsApp und tippst am Abend alles in einen Bericht? Ich entwickle Webanwendungen, in denen dein Team diese Arbeit direkt vor Ort erledigt.</p>
 <a class="kw-link" href="#firmen">Beispiele für Firmen <span aria-hidden="true">↗</span></a></div>
-<div><span class="kw-label">Kundenprojekt / Abbate Lernraum</span><div class="ab-viewer">
-<div class="ab-switch" role="group" aria-label="App-Ansicht auswählen"><button type="button" aria-controls="ab-verwaltung" aria-pressed="true">Verwaltung</button><button type="button" aria-controls="ab-pass" aria-pressed="false">Schulungspass</button><button type="button" aria-controls="ab-lernen" aria-pressed="false">Lernbereich</button></div>
-<figure id="ab-verwaltung" >
-<a class="ab-open" href="../assets/img/abbate-verwaltung.webp" aria-label="Verwaltung vergrößern"><img src="../assets/img/abbate-verwaltung.webp" alt="Teilnehmerverwaltung mit Suche, Kontostatus und Zahlungsübersicht" fetchpriority="high"></a>
-<figcaption><small>App-Screenshot · anonymisiert</small><a href="../assets/img/abbate-verwaltung.webp" class="ab-zoom">Vergrößern ↗</a></figcaption><p>Im Büro sucht das Team nach einer Person oder Firma, prüft den Zahlungsstatus und verwaltet Zugänge. Prüfungsergebnisse und Zertifikate sind von hier aus erreichbar.</p></figure>
+<div><span class="kw-label">Kundenprojekt / Abbate Lernraum</span><div class="ab-viewer" id="lernraum">
+<div class="ab-switch" role="group" aria-label="App-Ansicht auswählen"><button type="button" aria-controls="ab-start" aria-pressed="true">Start</button><button type="button" aria-controls="ab-kurse" aria-pressed="false">Lernen</button><button type="button" aria-controls="ab-stand" aria-pressed="false">Lernstand</button><button type="button" aria-controls="ab-theorie" aria-pressed="false">Prüfung</button><button type="button" aria-controls="ab-pass" aria-pressed="false">Schulungspass</button><button type="button" aria-controls="ab-verwaltung" aria-pressed="false">Verwaltung</button></div>
+<figure id="ab-start">
+<a class="ab-open" href="../assets/img/abbate-start.webp" aria-label="Start vergrößern"><img src="../assets/img/abbate-start.webp" alt="Lernübersicht mit Gabelstapler und direktem Einstieg ins Theorietraining" fetchpriority="high"></a>
+<figcaption><small>01 / 06 &nbsp; · &nbsp; Start</small><a class="ab-zoom" href="../assets/img/abbate-start.webp">Vergrößern ↗</a></figcaption><p>Nach der Anmeldung geht es mit einem Klick zurück ins Training oder direkt zur Theorieprüfung. In den Übungsrunden gibt es kein Zeitlimit.</p></figure>
+<figure id="ab-kurse" hidden>
+<a class="ab-open" href="../assets/img/abbate-kurse.webp" aria-label="Lernen vergrößern"><img src="../assets/img/abbate-kurse.webp" alt="Kursauswahl für Gabelstapler und Hebebühnen" loading="lazy"></a>
+<figcaption><small>02 / 06 &nbsp; · &nbsp; Lernen</small><a class="ab-zoom" href="../assets/img/abbate-kurse.webp">Vergrößern ↗</a></figcaption><p>Sieben Fachbereiche mit je 50 Übungsfragen stehen zur Auswahl. Die App zeigt neue Fragen zuerst und wiederholt falsch beantwortete Fragen früher als sicher gelöste.</p></figure>
+<figure id="ab-stand" hidden>
+<a class="ab-open" href="../assets/img/abbate-stand.webp" aria-label="Lernstand vergrößern"><img src="../assets/img/abbate-stand.webp" alt="Fortschrittsbalken für sieben Fachbereiche und bisherige Lernrunden" loading="lazy"></a>
+<figcaption><small>03 / 06 &nbsp; · &nbsp; Lernstand</small><a class="ab-zoom" href="../assets/img/abbate-stand.webp">Vergrößern ↗</a></figcaption><p>Wo lohnt sich die nächste Übungsrunde? Der Lernstand zeigt für jeden Fachbereich, wie viele Fragen schon richtig beantwortet wurden. Fehler lassen sich gezielt wiederholen.</p></figure>
+<figure id="ab-theorie" hidden>
+<a class="ab-open" href="../assets/img/abbate-theorie.webp" aria-label="Prüfung vergrößern"><img src="../assets/img/abbate-theorie.webp" alt="Startansicht der Theorieprüfung mit 30 Fragen" loading="lazy"></a>
+<figcaption><small>04 / 06 &nbsp; · &nbsp; Prüfung</small><a class="ab-zoom" href="../assets/img/abbate-theorie.webp">Vergrößern ↗</a></figcaption><p>Für die Theorieprüfung wählt der Server 30 Fragen aus. Bis zur Abgabe können Teilnehmende ihre Antworten ändern. Erst danach wird die Prüfung ausgewertet und das Ergebnis an die Fahrschule übermittelt.</p></figure>
 <figure id="ab-pass" hidden>
 <a class="ab-open" href="../assets/img/abbate-pass.webp" aria-label="Schulungspass vergrößern"><img src="../assets/img/abbate-pass.webp" alt="Persönlicher Schulungspass vor dem ersten bestätigten Eintrag" loading="lazy"></a>
-<figcaption><small>App-Screenshot · anonymisiert</small><a href="../assets/img/abbate-pass.webp" class="ab-zoom">Vergrößern ↗</a></figcaption><p>Teilnehmende sehen ihre eigenen bestätigten Schulungen, Unterweisungen und Prüfungen. Hier ist ein neues Konto zu sehen. Übungsrunden bleiben vom offiziellen Verlauf getrennt.</p></figure>
-<figure id="ab-lernen" hidden>
-<a class="ab-open" href="../assets/img/abbate-lernen.webp" aria-label="Lernbereich vergrößern"><img src="../assets/img/abbate-lernen.webp" alt="Designkonzept für den Einstieg ins Gabelstaplertraining" loading="lazy"></a>
-<figcaption><small>Designkonzept</small><a href="../assets/img/abbate-lernen.webp" class="ab-zoom">Vergrößern ↗</a></figcaption><p>Im Lernraum können Teilnehmende die Theorie üben und ihren Lernstand verfolgen. Dieser Gestaltungsentwurf zeigt, wie sich der Einstieg ins Training und der Weg zur Prüfung unterscheiden lassen.</p></figure>
+<figcaption><small>05 / 06 &nbsp; · &nbsp; Schulungspass · anonymisiert</small><a class="ab-zoom" href="../assets/img/abbate-pass.webp">Vergrößern ↗</a></figcaption><p>Im Schulungspass erscheinen die von der Fahrschule bestätigten Nachweise. Übungsrunden bleiben davon getrennt.</p></figure>
+<figure id="ab-verwaltung" hidden>
+<a class="ab-open" href="../assets/img/abbate-verwaltung.webp" aria-label="Verwaltung vergrößern"><img src="../assets/img/abbate-verwaltung.webp" alt="Teilnehmerverwaltung mit Suche, Kontostatus und Zahlungsübersicht" loading="lazy"></a>
+<figcaption><small>06 / 06 &nbsp; · &nbsp; Verwaltung · anonymisiert</small><a class="ab-zoom" href="../assets/img/abbate-verwaltung.webp">Vergrößern ↗</a></figcaption><p>Das Büro findet Teilnehmende über die Personen- oder Firmensuche, verwaltet Zugänge und prüft den Zahlungsstatus. Von hier aus gelangt das Team zu den Ergebnissen und Zertifikaten.</p></figure>
 </div></div></section>
 <section class="wrap kw-block kw-grid" id="abbate">
 <div><span class="kw-label">Fahrschule Abbate</span>
-<h2>Eine Schulung.<br><em>Zwei Perspektiven.</em></h2>
-<p>Teilnehmende melden sich an und üben nach der Freischaltung im Lernraum. Das Büro verwaltet die Konten, erfasst Ergebnisse und stellt Zertifikate aus.</p>
-<p>Vor dem Versand kann das Team den Nachweis als PDF prüfen. Wer mehrere Dokumente ablegt, kann die Zertifikate gesammelt mit den Namen der Teilnehmenden herunterladen.</p></div>
+<h2>Vom Üben bis<br><em>zum Nachweis.</em></h2>
+<p>Für die Fahrschule Abbate habe ich das Theorietraining mit der Verwaltung verbunden. Teilnehmende sehen ihren Fortschritt bei 350 Übungsfragen. Das Büro erhält die abgegebenen Prüfungen direkt in der App.</p>
+<p>Die Fahrschule bewertet die Ergebnisse und dokumentiert praktische Prüfungen separat. Das Team kann Zertifikate als PDF prüfen, per E-Mail verschicken oder gesammelt nach Namen herunterladen.</p></div>
 <div><div class="kw-demo">
 <small>Abbate / Schulungspass · Demo</small>
 <strong>Gabelstapler</strong>
@@ -79,6 +97,7 @@ viewer.querySelectorAll('a').forEach(link=>link.addEventListener('click',event=>
  img.src=link.href;
  img.alt=link.closest('figure').querySelector('img').alt;
  zoom.showModal();
+ zoom.scrollLeft=0;zoom.scrollTop=0;
 }));
 zoom.addEventListener('click',event=>{if(event.target===zoom)zoom.close()});
 const simulate = document.getElementById('simulate');
