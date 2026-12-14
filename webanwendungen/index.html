@@ -11,14 +11,32 @@
 <link rel="stylesheet" href="../assets/css/brand.css?v=premium-1">
 <link rel="stylesheet" href="../assets/css/leistungen.css?v=abbate-2">
 <style>
-#lernraum .ab-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-#lernraum .ab-switch button{padding:9px 3px;font-size:clamp(13px,1vw,16px);min-height:44px}
-#lernraum .ab-open{background:#f6f7f9}
-#lernraum .ab-open img{aspect-ratio:1.67;object-fit:contain}
-#lernraum figcaption small{font-variant-numeric:tabular-nums}
-#lernraum p{max-width:62ch;line-height:1.55}
-.ab-dialog form{position:sticky;top:0;background:#101719}
-@media(max-width:500px){#lernraum .ab-switch{grid-template-columns:repeat(2,1fr)}#lernraum figcaption small{font-size:12px}.ab-dialog img{width:100%;min-width:880px;max-width:none;max-height:none}.ab-dialog form{left:0}}
+.walk-row{display:grid;grid-template-columns: minmax(0, .8fr) minmax(0,1.2fr);gap:clamp(36px,6vw,120px);align-items:center;padding-block:clamp(54px,6vw,112px);border-top:1px solid #ffffff30}
+.walk-row:nth-child(even){grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+.walk-row:nth-child(even) figure{order:-1}
+.walk-row h1{font-size:clamp(46px,6vw,108px)}
+.walk-row h2{font-size:clamp(36px,4.2vw,80px)}
+.walk-row p{max-width:42ch}
+.walk-row figure a{display:block;cursor:zoom-in}
+.walk-row img{width:100%;height:auto;border-radius:12px}
+.walk-row figure span{display:block;text-align:right;font-size:14px;margin-top:12px;color:#c1cdcf}
+.walk-row a:hover span{color:var(--accent)}
+.ab-dialog form{position:sticky;top:0;left:0;background:#101719}
+.workshop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2vw;margin-top:40px}
+.workshop article{background:#192528;padding:clamp(18px,2vw,42px);display:flex;flex-direction:column;border-radius:14px}
+.workshop h3{font-size:clamp(24px,2.1vw,38px)}
+.workshop p{margin:18px 0 24px;font-size:17px}
+.workshop label{display:flex;gap:12px;align-items:center;min-height:42px}
+.workshop input,.workshop select{background:#101719;border:1px solid #85999b;color:white;padding:8px;width:84px;border-radius:5px;font:inherit;accent-color:var(--accent)}
+.workshop input[type=checkbox]{width:19px;height:19px;margin:0}
+.workshop output{margin-top:auto;padding-top:22px;color:var(--accent);font-size:18px}
+@media(max-width:850px){
+.walk-row,.walk-row:nth-child(even),.workshop{grid-template-columns:1fr;gap:26px}
+.walk-row:nth-child(even) figure{order:0}
+.walk-row h1{font-size:clamp(40px,10vw,70px)}
+.walk-row img{border-radius:8px}
+.ab-dialog img{width:100%;min-width:880px;max-width:none;max-height:none}
+}
 </style></head>
 <body class="kw">
 <header class="wrap kw-head">
@@ -26,36 +44,39 @@
 <nav aria-label="Hauptnavigation"><a href="../#arbeiten">Webdesign</a><a href="../webanwendungen/" aria-current="page">Web-Apps</a><a href="../social-media/" >Social Media</a></nav>
 </header>
 <main>
-<section class="wrap kw-block kw-grid ab-hero">
-<div><span class="kw-label">Kaiser Webdesign / Individuelle Software</span>
-<h1>Software für <em>deinen Betrieb.</em></h1>
-<p>Du planst Aufträge in Excel, sammelst Fotos per WhatsApp und tippst am Abend alles in einen Bericht? Ich entwickle Webanwendungen, in denen dein Team diese Arbeit direkt vor Ort erledigt.</p>
-<a class="kw-link" href="#firmen">Beispiele für Firmen <span aria-hidden="true">↗</span></a></div>
-<div><span class="kw-label">Kundenprojekt / Abbate Lernraum</span><div class="ab-viewer" id="lernraum">
-<div class="ab-switch" role="group" aria-label="App-Ansicht auswählen"><button type="button" aria-controls="ab-start" aria-pressed="true">Start</button><button type="button" aria-controls="ab-kurse" aria-pressed="false">Lernen</button><button type="button" aria-controls="ab-stand" aria-pressed="false">Lernstand</button><button type="button" aria-controls="ab-theorie" aria-pressed="false">Prüfung</button><button type="button" aria-controls="ab-pass" aria-pressed="false">Schulungspass</button><button type="button" aria-controls="ab-verwaltung" aria-pressed="false">Verwaltung</button></div>
-<figure id="ab-start">
-<a class="ab-open" href="../assets/img/abbate-start.webp" aria-label="Start vergrößern"><img src="../assets/img/abbate-start.webp" alt="Lernübersicht mit Gabelstapler und direktem Einstieg ins Theorietraining" fetchpriority="high"></a>
-<figcaption><small>01 / 06 &nbsp; · &nbsp; Start</small><a class="ab-zoom" href="../assets/img/abbate-start.webp">Vergrößern ↗</a></figcaption><p>Nach der Anmeldung geht es mit einem Klick zurück ins Training oder direkt zur Theorieprüfung. In den Übungsrunden gibt es kein Zeitlimit.</p></figure>
-<figure id="ab-kurse" hidden>
-<a class="ab-open" href="../assets/img/abbate-kurse.webp" aria-label="Lernen vergrößern"><img src="../assets/img/abbate-kurse.webp" alt="Kursauswahl für Gabelstapler und Hebebühnen" loading="lazy"></a>
-<figcaption><small>02 / 06 &nbsp; · &nbsp; Lernen</small><a class="ab-zoom" href="../assets/img/abbate-kurse.webp">Vergrößern ↗</a></figcaption><p>Sieben Fachbereiche mit je 50 Übungsfragen stehen zur Auswahl. Die App zeigt neue Fragen zuerst und wiederholt falsch beantwortete Fragen früher als sicher gelöste.</p></figure>
-<figure id="ab-stand" hidden>
-<a class="ab-open" href="../assets/img/abbate-stand.webp" aria-label="Lernstand vergrößern"><img src="../assets/img/abbate-stand.webp" alt="Fortschrittsbalken für sieben Fachbereiche und bisherige Lernrunden" loading="lazy"></a>
-<figcaption><small>03 / 06 &nbsp; · &nbsp; Lernstand</small><a class="ab-zoom" href="../assets/img/abbate-stand.webp">Vergrößern ↗</a></figcaption><p>Wo lohnt sich die nächste Übungsrunde? Der Lernstand zeigt für jeden Fachbereich, wie viele Fragen schon richtig beantwortet wurden. Fehler lassen sich gezielt wiederholen.</p></figure>
-<figure id="ab-theorie" hidden>
-<a class="ab-open" href="../assets/img/abbate-theorie.webp" aria-label="Prüfung vergrößern"><img src="../assets/img/abbate-theorie.webp" alt="Startansicht der Theorieprüfung mit 30 Fragen" loading="lazy"></a>
-<figcaption><small>04 / 06 &nbsp; · &nbsp; Prüfung</small><a class="ab-zoom" href="../assets/img/abbate-theorie.webp">Vergrößern ↗</a></figcaption><p>Für die Theorieprüfung wählt der Server 30 Fragen aus. Bis zur Abgabe können Teilnehmende ihre Antworten ändern. Erst danach wird die Prüfung ausgewertet und das Ergebnis an die Fahrschule übermittelt.</p></figure>
-<figure id="ab-pass" hidden>
-<a class="ab-open" href="../assets/img/abbate-pass.webp" aria-label="Schulungspass vergrößern"><img src="../assets/img/abbate-pass.webp" alt="Persönlicher Schulungspass vor dem ersten bestätigten Eintrag" loading="lazy"></a>
-<figcaption><small>05 / 06 &nbsp; · &nbsp; Schulungspass · anonymisiert</small><a class="ab-zoom" href="../assets/img/abbate-pass.webp">Vergrößern ↗</a></figcaption><p>Im Schulungspass erscheinen die von der Fahrschule bestätigten Nachweise. Übungsrunden bleiben davon getrennt.</p></figure>
-<figure id="ab-verwaltung" hidden>
-<a class="ab-open" href="../assets/img/abbate-verwaltung.webp" aria-label="Verwaltung vergrößern"><img src="../assets/img/abbate-verwaltung.webp" alt="Teilnehmerverwaltung mit Suche, Kontostatus und Zahlungsübersicht" loading="lazy"></a>
-<figcaption><small>06 / 06 &nbsp; · &nbsp; Verwaltung · anonymisiert</small><a class="ab-zoom" href="../assets/img/abbate-verwaltung.webp">Vergrößern ↗</a></figcaption><p>Das Büro findet Teilnehmende über die Personen- oder Firmensuche, verwaltet Zugänge und prüft den Zahlungsstatus. Von hier aus gelangt das Team zu den Ergebnissen und Zertifikaten.</p></figure>
-</div></div></section>
+<div class="wrap" id="lernraum"><section class="walk-row" aria-labelledby="step-start">
+<div><span class="kw-label">Fahrschule Abbate / 01 &nbsp; Start</span>
+<h1 id="step-start">Software für <em>deinen Betrieb.</em></h1>
+<p>Für die Fahrschule Abbate habe ich eine Web-App entwickelt, in der Teilnehmende lernen und das Büro die Nachweise verwaltet. Gleich nach dem Anmelden können sie weiterüben oder zur Theorieprüfung wechseln.</p><a class="kw-link" href="#firmen">Beispiele für Firmen ↓</a></div>
+<figure><a href="../assets/img/abbate-start.webp" aria-label="Start vergrößern"><img src="../assets/img/abbate-start.webp" alt="Einstieg ins Gabelstaplertraining" width="1420" height="678" fetchpriority="high"><span>Vergrößern ↗</span></a></figure></section>
+<section class="walk-row" aria-labelledby="step-kurse">
+<div><span class="kw-label">Abbate / 02 &nbsp; Lernen</span>
+<h2 id="step-kurse">Die nächste Frage <em>passt zum Lernstand.</em></h2>
+<p>Sieben Fachbereiche, je 50 Übungsfragen. Die App zeigt neue Fragen zuerst. Wer eine Antwort falsch hat, bekommt die Frage früher wieder als jemand, der sie sicher beherrscht.</p></div>
+<figure><a href="../assets/img/abbate-kurse.webp" aria-label="Lernen vergrößern"><img src="../assets/img/abbate-kurse.webp" alt="Kursauswahl mit Gabelstaplern und Hebebühnen" width="1420" height="850" loading="lazy"><span>Vergrößern ↗</span></a></figure></section>
+<section class="walk-row" aria-labelledby="step-stand">
+<div><span class="kw-label">Abbate / 03 &nbsp; Lernstand</span>
+<h2 id="step-stand">Wo lohnt sich <em>noch eine Runde?</em></h2>
+<p>Die Balken zeigen für jeden Fachbereich, wie viele Fragen schon richtig beantwortet wurden. Aus dem Lernverlauf lassen sich gezielt die Fehler der letzten Runden wiederholen.</p></div>
+<figure><a href="../assets/img/abbate-stand.webp" aria-label="Lernstand vergrößern"><img src="../assets/img/abbate-stand.webp" alt="Persönlicher Fortschritt in sieben Fachbereichen" width="1420" height="776" loading="lazy"><span>Vergrößern ↗</span></a></figure></section>
+<section class="walk-row" aria-labelledby="step-theorie">
+<div><span class="kw-label">Abbate / 04 &nbsp; Theorieprüfung</span>
+<h2 id="step-theorie">30 Fragen. <em>Eine Abgabe.</em></h2>
+<p>Die App stellt 30 Fragen zusammen. Bis zur Abgabe können Teilnehmende ihre Antworten ändern. Erst danach wird die Prüfung ausgewertet und das Ergebnis an die Fahrschule übermittelt.</p></div>
+<figure><a href="../assets/img/abbate-theorie.webp" aria-label="Theorieprüfung vergrößern"><img src="../assets/img/abbate-theorie.webp" alt="Start der Theorieprüfung" width="1420" height="766" loading="lazy"><span>Vergrößern ↗</span></a></figure></section>
+<section class="walk-row" aria-labelledby="step-nachweis">
+<div><span class="kw-label">Abbate / 05 &nbsp; Schulungspass</span>
+<h2 id="step-nachweis">Was habe ich <em>schon absolviert?</em></h2>
+<p>Der persönliche Schulungspass sammelt bestätigte Schulungen, Unterweisungen und Prüfungen. Hier siehst du ein neues Konto vor dem ersten Eintrag. Übungsrunden bleiben im Lernverlauf.</p></div>
+<figure><a href="../assets/img/abbate-nachweis.webp" aria-label="Schulungspass vergrößern"><img src="../assets/img/abbate-nachweis.webp" alt="Schulungspass vor dem ersten bestätigten Nachweis" width="1112" height="470" loading="lazy"><span>Vergrößern ↗</span></a></figure></section>
+<section class="walk-row" aria-labelledby="step-buero">
+<div><span class="kw-label">Abbate / 06 &nbsp; Verwaltung</span>
+<h2 id="step-buero">Fällige Unterweisungen <em>im Blick.</em></h2>
+<p>Das Büro sieht, welche jährlichen Unterweisungen in den nächsten 30 Tagen anstehen. Über die Suche findet das Team das passende Konto, prüft den Zahlungsstatus und ruft Prüfungsergebnisse oder Zertifikate auf.</p></div>
+<figure><a href="../assets/img/abbate-buero.webp" aria-label="Verwaltung vergrößern"><img src="../assets/img/abbate-buero.webp" alt="Teilnehmerverwaltung mit anonymisiertem Beispielkonto" width="1496" height="932" loading="lazy"><span>Vergrößern ↗</span></a></figure></section></div>
 <section class="wrap kw-block kw-grid" id="abbate">
 <div><span class="kw-label">Fahrschule Abbate</span>
-<h2>Vom Üben bis<br><em>zum Nachweis.</em></h2>
-<p>Für die Fahrschule Abbate habe ich das Theorietraining mit der Verwaltung verbunden. Teilnehmende sehen ihren Fortschritt bei 350 Übungsfragen. Das Büro erhält die abgegebenen Prüfungen direkt in der App.</p>
+<h2>Vom Ergebnis<br><em>zum Zertifikat.</em></h2>
 <p>Die Fahrschule bewertet die Ergebnisse und dokumentiert praktische Prüfungen separat. Das Team kann Zertifikate als PDF prüfen, per E-Mail verschicken oder gesammelt nach Namen herunterladen.</p></div>
 <div><div class="kw-demo">
 <small>Abbate / Schulungspass · Demo</small>
@@ -75,30 +96,42 @@
 <details ><summary><span>03 / Vertrieb</span><strong>Anfragen sortieren</strong></summary><div><h3>Bei welchem Angebot lohnt sich heute ein Anruf?</h3><p>Deine Mitarbeiter filtern Anfragen nach Region, Bearbeitungsstand oder Wiedervorlage. Beim nächsten Anruf sehen sie direkt das letzte Angebot und die vereinbarten Schritte.</p></div></details>
 <details ><summary><span>04 / Personal</span><strong>Nachweise verwalten</strong></summary><div><h3>Wem fehlt noch eine Unterweisung?</h3><p>Eine Übersicht zeigt pro Standort, welche Nachweise auslaufen. Verantwortliche planen die nächste Schulung und sehen danach, welche Mitarbeitenden noch fehlen.</p></div></details></div>
 </section>
+<section class="wrap kw-block" id="beispiele">
+<span class="kw-label">Zum Ausprobieren / Beispieldaten</span>
+<h2>Drei kleine Helfer <em>für den Alltag.</em></h2>
+<div class="workshop">
+<article><h3>Material bestellen</h3><p>Wie viel fehlt bis zum Sollbestand von 50 Stück?</p><label>Auf Lager <input type="number" min="0" step="1" value="18" id="stock"></label><output for="stock" id="order">32 Stück nachbestellen</output></article>
+<article><h3>Schichten planen</h3><p>Wie viele Plätze sind in der Frühschicht noch frei?</p><label>Eingeteilt <select id="team"><option >2</option><option >3</option><option selected>4</option><option >5</option><option >6</option></select></label><output for="team" id="slots">2 von 6 Plätzen frei</output></article>
+<article><h3>Fahrzeug übergeben</h3><p>Was fehlt noch für die Rückgabe des Mietwagens?</p><label><input type="checkbox" checked> Kilometerstand erfasst</label><label><input type="checkbox"> Fotos hinterlegt</label><output id="fleet">1 Punkt offen</output></article>
+</div></section>
 <section class="wrap kw-block kw-grid"><div><span class="kw-label">Dein Projekt</span><h2>Zeig mir einen <em>typischen Auftrag.</em></h2></div>
 <div><p>Erzähl mir, wer den Auftrag annimmt, welche Daten unterwegs gebraucht werden und was am Ende beim Kunden ankommen soll. Daraus skizziere ich den Ablauf und schlage dir vor, welche Funktionen sich für die erste Version lohnen.</p><a class="kw-link" href="../?thema=app#kontakt">Firmenprogramm besprechen <span aria-hidden="true">↗</span></a></div></section>
 </main>
 <dialog class="ab-dialog" aria-label="Vergrößerte App-Ansicht"><form method="dialog"><button>Schließen ×</button></form><img alt=""></dialog>
 <footer class="wrap kw-foot"><a href="../">← Kaiser Webdesign</a><nav aria-label="Rechtliches"><a href="../impressum/">Impressum</a><a href="../datenschutz/">Datenschutz</a></nav></footer>
 <script>
-const viewer=document.querySelector('.ab-viewer');
-const choices=viewer.querySelectorAll('button');
 const zoom=document.querySelector('.ab-dialog');
-choices.forEach(choice=>choice.addEventListener('click',()=>{
- for(const item of choices){
-  item.setAttribute('aria-pressed',String(item===choice));
-  document.getElementById(item.getAttribute('aria-controls')).hidden=item!==choice;
- }
-}));
-viewer.querySelectorAll('a').forEach(link=>link.addEventListener('click',event=>{
+document.querySelectorAll('.walk-row figure a').forEach(link=>link.addEventListener('click',event=>{
  if(!zoom.showModal || event.ctrlKey || event.metaKey || event.shiftKey)return;
  event.preventDefault();
  const img=zoom.querySelector('img');
  img.src=link.href;
- img.alt=link.closest('figure').querySelector('img').alt;
+ img.alt=link.querySelector('img').alt;
  zoom.showModal();
  zoom.scrollLeft=0;zoom.scrollTop=0;
 }));
+const example=document.querySelector('.workshop');
+function recalc(){
+ const input=example.querySelector('#stock');
+ const qty=input.valueAsNumber;
+ example.querySelector('#order').textContent=!Number.isInteger(qty)||qty<0?'Bitte eine ganze Zahl ab 0 eingeben':qty>=50?'Vorrat ausreichend':(50-qty)+' Stück nachbestellen';
+ const free=6-Number(example.querySelector('#team').value);
+ example.querySelector('#slots').textContent=free===0?'Schicht vollständig besetzt':free===1?'1 von 6 Plätzen frei':free+' von 6 Plätzen frei';
+ const left=example.querySelectorAll('input[type=checkbox]:not(:checked)').length;
+ example.querySelector('#fleet').textContent=['Rückgabe vollständig','1 Punkt offen','2 Punkte offen'][left];
+}
+example.addEventListener('input',recalc);
+recalc();
 zoom.addEventListener('click',event=>{if(event.target===zoom)zoom.close()});
 const simulate = document.getElementById('simulate');
 const rows = document.querySelectorAll('.kw-line');
