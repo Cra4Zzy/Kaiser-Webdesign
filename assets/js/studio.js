@@ -126,7 +126,7 @@ if(form&&projectFields){
  if(topic==='app'||topic==='social'){
   const type=topic==='app'?'Webanwendung':'Social Media';
   form.querySelector('input[value="'+type+'"]').checked=true;
-  const pack=['Einzelreel','Content-Serie','Firmenporträt'][Number(params.get('paket'))-1];
+  const pack=['Einzelreel','Content-Serie','Firmenporträt','Account-Aufbau','Drehtag vor Ort','Account-Management'][Number(params.get('paket'))-1];
   if(topic==='social'&&pack)formDrafts.set(type,{message:'Ich interessiere mich für das Paket „'+pack+'“. '});
  }
  let activeType=form.querySelector('input[name="project_type"]:checked')?.value||'Neue Website';renderProjectFields(activeType);form.querySelectorAll('input[name="project_type"]').forEach(input=>input.addEventListener('change',()=>{if(!input.checked)return;saveProjectDraft(activeType);activeType=input.value;renderProjectFields(activeType);}));}
