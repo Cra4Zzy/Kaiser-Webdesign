@@ -1,4 +1,5 @@
 const videos = [...document.querySelectorAll('.reel video')];
+const autoplayReels = new Set(videos.slice(0, 2));
 const visible = new Set();
 const stopped = new Set();
 
@@ -6,7 +7,7 @@ function sync(video) {
   if (document.hidden || !visible.has(video)) {
     video.muted = true;
     video.pause();
-  } else if (!stopped.has(video)) {
+  } else if (autoplayReels.has(video) && !stopped.has(video)) {
     video.play().catch(() => { video.muted = true; });
   }
 }
