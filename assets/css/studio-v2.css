@@ -146,3 +146,15 @@
 #konfigurator #config-packages .plan-row button small{white-space:nowrap}
 #konfigurator #config-preview .preview-stage{min-width:0}
 @media(max-width:390px){#config-packages .plan-row button{font-size:13px}#config-packages .plan-row button small{font-size:11px}}
+
+/* Readable typography samples and secondary controls on graphite. */
+#konfigurator #config-panel .style-card .style-specimen{color:#f5f5f8}
+#konfigurator #config-panel .style-card[aria-pressed=true] .style-specimen{color:#ceb5ff}
+#konfigurator #config-panel .brand-customizer summary{color:#e2e2e9;padding-inline:12px}
+#konfigurator #config-panel .brand-customizer summary::after{color:#cdb6ff}
+#konfigurator #config-panel :is(.config-summary-meta,.config-receipt,.config-scope){padding-inline:14px;border-radius:8px}
+#konfigurator #config-panel .extra-count{background:transparent;color:#c5c6cf;font-size:13px}
+#konfigurator #config-panel :is(.config-toggle,.config-warning,.config-hint,.content-help){padding-inline:10px}
+#konfigurator .config-step-actions button{scroll-margin-block:110px 145px}
+#konfigurator #config-price-delta{pointer-events:none}
+#konfigurator #config-preview .preview-tools>div{border-radius:11px}
