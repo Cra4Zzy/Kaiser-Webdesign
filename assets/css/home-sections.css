@@ -1,0 +1,66 @@
+.kw-home {
+  --tone:var(--kaiser-cyan);
+  color:#f8faf9;
+  background:var(--kaiser-ink);
+  border-top:1px solid #ffffff29;
+  padding-block:clamp(72px,8vw,150px);
+}
+.home-pair{display:grid;grid-template-columns:minmax(0, .92fr) minmax(0,1.08fr);align-items:center;gap:6vw}
+.kw-home h2,.kw-home h3{font-weight:400;line-height:1;letter-spacing:-.055em}
+.kw-home h2{font-size:clamp(44px,5.25vw,96px)}
+.kw-home h2 em,.kw-home h3 em{font:inherit;color:var(--tone)}
+.kw-home p{max-width:45ch;margin-top:1.35em;font-size:clamp(18px,1.25vw,23px);line-height:1.52;color:#cbd5d7}
+.kw-home .text-link{font-size:clamp(17px,1.1vw,21px);margin-top:2em;line-height:1.35;border-color:var(--tone)}
+.kw-home .text-link span,.kw-home .text-link:hover{color:var(--tone)}
+#intro{--tone:var(--kaiser-lime)}
+#intro:has([data-choice="1"]),.principles[data-choice="1"]{--tone:var(--kaiser-cyan)}
+#intro:has([data-choice="2"]),.principles[data-choice="2"]{--tone:var(--kaiser-violet)}
+.principles{padding-left:4vw;border-left:1px solid #ffffff30}
+.principle-copy,.principle-copy>div{display:grid;grid-template-columns:minmax(0,1fr)}
+.principle-copy>div{grid-area:1/1;align-content:start}
+.principle-copy>div[hidden]{display:grid;visibility:hidden}
+.principle-copy h3{font-size:clamp(35px,3.55vw,66px);text-wrap:balance;line-height:1.06}
+.kw-home h2 em,.kw-home h3 em,.home-switch button{transition:color .25s,border-color .25s}
+.home-switch{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(34px,4vw,82px)}
+.home-switch button{color:#bcc5c8;text-align:left;border-top:2px solid #ffffff36;min-height:48px;padding:18px 0 4px;font-size:clamp(18px,1.45vw,28px);line-height:1.25;letter-spacing:-.035em}
+.home-switch button span{display:block;font-size:16px;margin-bottom:8px;letter-spacing:.03em}
+.home-switch button:hover{color:white;border-color:white}
+.home-switch button[aria-pressed=true]{color:var(--tone);border-color:currentColor}
+.app-preview figcaption{font-size:clamp(18px,1.3vw,24px);margin-bottom:16px;letter-spacing:-.02em}
+.app-images{display:grid;align-items:center;aspect-ratio:1420/850}
+.app-images img{width:100%;border-radius:10px}
+.app-images img[hidden]{display:none}
+.app-preview .home-switch{margin-top:22px}
+.app-preview button{text-align:center;font-size:clamp(17px,1.2vw,22px)}
+#fragen{--tone:var(--kaiser-lime)}
+#fragen .home-pair{align-items:start}
+.home-questions{border-top:1px solid #ffffff40}
+.home-questions details{border-bottom:1px solid #ffffff40}
+.home-questions summary{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:clamp(22px,1.8vw,35px) 0;font-size:clamp(21px,1.55vw,30px);line-height:1.24;letter-spacing:-.025em}
+.home-questions summary::-webkit-details-marker{display:none}
+.home-questions .plus{margin:0;color:var(--tone)}
+.home-questions summary:hover,.home-questions details[open] summary{color:var(--tone)}
+.home-questions details p{margin:0 0 28px;max-width:56ch;font-size:clamp(18px,1.1vw,21px)}
+.home-questions a{color:var(--kaiser-cyan);text-decoration:underline;text-underline-offset:.18em}
+.craft-3d .craft-copy .craft-notes{display:grid;grid-template-columns:1fr;gap:14px}
+.craft-3d .craft-copy .craft-notes>span{display:flex;align-items:baseline;gap:14px;font-size:clamp(18px,1.2vw,22px);line-height:1.4}
+.craft-3d .craft-copy .craft-notes>span:before{content:"";flex:none;width:.42em;height:.42em;align-self:flex-start;margin:.48em 0 0;border-radius:50%;background:var(--kaiser-violet)}
+.craft-3d .craft-copy .craft-notes b{font:inherit;margin:0;color:#e5eaef}
+.craft-3d.dark .craft-copy>.text-link{font-size:clamp(18px,1.2vw,22px);color:white}
+.craft-3d.dark .craft-copy>p.eyebrow{font-size:clamp(14px,.9vw,17px)}
+.craft-3d.dark .craft-copy>p:not(.eyebrow){font-size:clamp(18px,1.2vw,22px);line-height:1.5;color:#cbd5d7}
+@media(max-width:950px){
+  .home-pair{grid-template-columns:minmax(0,1fr);gap:52px}
+  .kw-home h2{font-size:clamp(38px,9vw,76px)}
+  .principles{padding:0;border:0}
+  .principle-copy h3{font-size:clamp(32px,6.6vw,52px)}
+  .kw-home p{max-width:56ch}
+}
+@media(max-width:540px){
+  .home-switch button{font-size:clamp(15px,4.4vw,20px)}
+  .home-switch button span{font-size:14px}
+  .kw-home .text-link{gap:12px}
+  .kw-home h2{font-size:10vw}
+  .kw-home{padding-block:58px}
+  .home-questions summary{font-size:20px}
+}
