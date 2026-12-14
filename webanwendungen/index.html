@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Individuelle Webanwendungen aus Dinkelsbühl | Kaiser Webdesign</title>
+<meta name="description" content="Web-Apps für Schulungen, Verwaltung und digitale Dokumente. Probiere den Ablauf der Abbate-Schulungsplattform in einer interaktiven Demo aus.">
+<link rel="canonical" href="https://www.kaiser-webdesign.de/webanwendungen/">
+<link rel="icon" href="../assets/img/favicon.svg">
+<link rel="stylesheet" href="../assets/css/studio.css?v=static-previews-20261112-1">
+<link rel="stylesheet" href="../assets/css/brand.css?v=premium-1">
+<link rel="stylesheet" href="../assets/css/leistungen.css">
+</head>
+<body class="kw">
+<header class="wrap kw-head">
+<a href="../"><img src="../assets/img/kaiser-logo-horizontal.png" width="659" height="170" alt="Kaiser Webdesign – Startseite"></a>
+<nav aria-label="Hauptnavigation"><a href="../#arbeiten">Webdesign</a><a href="../webanwendungen/" aria-current="page">Web-Apps</a><a href="../social-media/" >Social Media</a></nav>
+</header>
+<main>
+<section class="wrap kw-block kw-grid"><div><span class="kw-label">Webanwendungen / Individuelle Software</span><h1>Einmal erfassen.<br><em>Bis zum Zertifikat.</em></h1><p>Wie oft tippst du denselben Namen in eine Liste, ein Dokument und eine E-Mail? Ich entwickle Webanwendungen, die solche Schritte für dein Team verbinden.</p><a class="kw-link" href="../?thema=app#kontakt">Deinen Ablauf besprechen <span aria-hidden="true">↗</span></a></div><div><div class="kw-demo">
+<small>Abbate / Schulungspass · Demo</small>
+<strong>Gabelstapler</strong>
+<div aria-live="polite">
+<div class="kw-line done"><span>01 &nbsp; Anmeldung</span><b>Erfasst</b></div>
+<div class="kw-line"><span>02 &nbsp; Prüfung</span><b>Offen</b></div>
+<div class="kw-line"><span>03 &nbsp; Zertifikat</span><b>Ausstehend</b></div>
+</div>
+<button type="button" id="simulate">Prüfung simulieren →</button>
+</div><p>Vereinfachte Demo mit Beispieldaten. Es wird keine E-Mail verschickt.</p></div></section>
+<section class="wrap kw-block">
+<span class="kw-label">Kundenprojekt / Fahrschule Abbate</span><h2>Vom ersten Eintrag<br><em>zum Schulungspass.</em></h2>
+<p>Bei Abbate gehören Anmeldung, Prüfung und Nachweis zu derselben Schulung. In der Verwaltung sieht das Team, wer teilgenommen hat und welche Zertifikate noch verschickt werden müssen.</p>
+<div class="kw-trio"><article><span class="kw-label">01</span><h3>Anmeldung</h3><p>Teilnehmende tragen ihre Daten selbst ein. Name und Geburtsdatum stehen damit auch für den späteren Nachweis bereit.</p></article>
+<article><span class="kw-label">02</span><h3>Prüfung</h3><p>Je nach Schulung erscheinen die passenden Fragen mit Bildern. Das Ergebnis lässt sich der Person und ihrer Firma zuordnen.</p></article>
+<article><span class="kw-label">03</span><h3>Zertifikat</h3><p>Das Team prüft die PDF-Vorschau, lädt das Dokument mit dem Namen der Person herunter oder verschickt es per E-Mail.</p></article></div>
+</section>
+<section class="wrap kw-block kw-grid"><div><span class="kw-label">Dein Projekt</span><h2>Wo trägst du heute noch <em>alles doppelt ein?</em></h2></div><div><p>Vielleicht füllt dein Team vor Ort eine Checkliste aus und schreibt im Büro das Protokoll ab. Daraus kann eine Web-App werden, die Kundendaten übernimmt und aus den Einträgen direkt ein PDF erstellt.</p><p>Zeig mir, wie ihr heute arbeitet. Gemeinsam legen wir fest, welche Schritte die erste Version abdecken soll. Danach bekommst du ein Angebot für genau diesen Umfang.</p><a class="kw-link" href="../?thema=app#kontakt">Webanwendung anfragen <span aria-hidden="true">↗</span></a></div></section>
+</main>
+<footer class="wrap kw-foot"><a href="../">← Kaiser Webdesign</a><nav aria-label="Rechtliches"><a href="../impressum/">Impressum</a><a href="../datenschutz/">Datenschutz</a></nav></footer>
+<script>
+const simulate = document.getElementById('simulate');
+const rows = document.querySelectorAll('.kw-line');
+const stages = [
+ ['Offen','Ausstehend','Prüfung simulieren →'],
+ ['Bestanden','Bereit','Versand simulieren →'],
+ ['Bestanden','Versendet','Demo neu starten ↻']
+];
+let stage = 0;
+simulate.addEventListener('click', () => {
+ stage = (stage + 1) % stages.length;
+ for (let n = 1; n <= 2; n++) {
+  rows[n].classList.toggle('done',stage >= n);
+  rows[n].querySelector('b').textContent = stages[stage][n-1];
+ }
+ simulate.textContent = stages[stage][2];
+});
+</script>
+</body></html>

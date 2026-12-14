@@ -14,7 +14,7 @@ addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(pai
 const menu=$('.menu-toggle'),nav=$('#mobile-nav');
 function closeMenu(){if(!menu)return;menu.setAttribute('aria-expanded','false');nav.hidden=true;document.body.classList.remove('menu-open');$('main').inert=false;$('footer').inert=false;}
 menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true'; if(!open){closeMenu();return;}menu.setAttribute('aria-expanded','true');nav.hidden=false;document.body.classList.add('menu-open');$('main').inert=true;$('footer').inert=true;});
-$$('a',nav).forEach(a=>a.addEventListener('click',()=>{closeMenu();const destination=$(a.getAttribute('href'));destination?.setAttribute('tabindex','-1');destination?.focus({preventScroll:true});}));
+$$('a',nav).forEach(a=>a.addEventListener('click',()=>{closeMenu();if(!a.hash)return;const destination=$(a.getAttribute('href'));destination?.setAttribute('tabindex','-1');destination?.focus({preventScroll:true});}));
 addEventListener('keydown',event=>{if(menu?.getAttribute('aria-expanded')!=='true')return;if(event.key==='Escape'){closeMenu();menu.focus();}if(event.key==='Tab'){const items=[menu,...$$('a',nav)];const first=items[0],last=items.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}}});
 matchMedia('(min-width:761px)').addEventListener('change',e=>{if(e.matches)closeMenu();});
 const projects={
@@ -105,6 +105,10 @@ const projectForms={
   subject:'Projektanfrage — Relaunch — Kaiser Webdesign',
   html:`<label>Deine aktuelle Website <span aria-hidden="true">*</span><input name="current_website" required inputmode="url" placeholder="z. B. deinunternehmen.de"></label><label>Was soll unbedingt erhalten bleiben? <span class="optional">optional</span><input name="keep_existing" placeholder="Inhalte, Funktionen, Farben oder etwas anderes?"></label><label>Was soll beim Relaunch besser werden? <span aria-hidden="true">*</span><textarea name="message" required rows="3" placeholder="Was stört dich aktuell und was soll die neue Website besser lösen?"></textarea></label>`
  },
+ 'Webanwendung':{
+  subject:'Projektanfrage — Webanwendung — Kaiser Webdesign',
+  html:`<label>Wer soll die Anwendung nutzen?<input name="users" placeholder="Zum Beispiel mein Team und unsere Kunden"></label><label>Welchen Ablauf möchtest du vereinfachen? <span aria-hidden="true">*</span><textarea name="message" rows="4" required placeholder="Wie läuft der Vorgang heute ab und was kostet dich Zeit?"></textarea></label>`
+ },
  'Social Media':{
   subject:'Projektanfrage — Social Media — Kaiser Webdesign',
   html:`<label>Unternehmen / Social-Profil <span class="optional">optional</span><input name="social_profile" placeholder="Unternehmen, Instagram, TikTok oder LinkedIn"></label><label>Welche Plattformen sind relevant? <span aria-hidden="true">*</span><input name="social_platforms" required placeholder="z. B. Instagram & TikTok"></label><label>Was möchtest du mit deinem Content erreichen? <span aria-hidden="true">*</span><textarea name="message" required rows="3" placeholder="Zum Beispiel Reichweite, mehr Anfragen, Recruiting oder einen professionelleren Auftritt."></textarea></label>`
@@ -116,6 +120,15 @@ const projectForms={
 };
 function saveProjectDraft(type){if(!form||!projectFields||!type)return;const values={};projectFields.querySelectorAll('input,textarea').forEach(el=>values[el.name]=el.value);formDrafts.set(type,values);}
 function renderProjectFields(type,{focus=false}={}){if(!projectFields)return;const config=projectForms[type]||projectForms['Noch offen'];projectFields.innerHTML=config.html;if(formSubject)formSubject.value=config.subject;const saved=formDrafts.get(type);if(saved)projectFields.querySelectorAll('input,textarea').forEach(el=>{if(Object.hasOwn(saved,el.name))el.value=saved[el.name];});if(focus)projectFields.querySelector('input,textarea')?.focus({preventScroll:true});}
-if(form&&projectFields){let activeType=form.querySelector('input[name="project_type"]:checked')?.value||'Neue Website';renderProjectFields(activeType);form.querySelectorAll('input[name="project_type"]').forEach(input=>input.addEventListener('change',()=>{if(!input.checked)return;saveProjectDraft(activeType);activeType=input.value;renderProjectFields(activeType);}));}
+if(form&&projectFields){
+ const params=new URLSearchParams(location.search);
+ const topic=params.get('thema');
+ if(topic==='app'||topic==='social'){
+  const type=topic==='app'?'Webanwendung':'Social Media';
+  form.querySelector('input[value="'+type+'"]').checked=true;
+  const pack=['Einzelreel','Content-Serie','Firmenporträt'][Number(params.get('paket'))-1];
+  if(topic==='social'&&pack)formDrafts.set(type,{message:'Ich interessiere mich für das Paket „'+pack+'“. '});
+ }
+ let activeType=form.querySelector('input[name="project_type"]:checked')?.value||'Neue Website';renderProjectFields(activeType);form.querySelectorAll('input[name="project_type"]').forEach(input=>input.addEventListener('change',()=>{if(!input.checked)return;saveProjectDraft(activeType);activeType=input.value;renderProjectFields(activeType);}));}
 form?.addEventListener('submit',async event=>{event.preventDefault();if(!form.reportValidity()||form.dataset.sending)return;const button=$('[type=submit]',form),label=$('[data-submit-label]',form),status=$('[data-form-status]',form);form.dataset.sending='true';form.setAttribute('aria-busy','true');button.disabled=true;label.textContent='Wird gesendet';status.textContent='Deine Anfrage wird übermittelt …';const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),20000);try{const response=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'},signal:controller.signal});if(!response.ok)throw new Error('submission failed');location.assign(new URL('danke/',location.href).href);}catch(_){status.textContent='Der Versand konnte nicht bestätigt werden. Deine Eingaben bleiben erhalten. Versuche es erneut oder schreibe direkt an ivan@kaiser-webdesign.de.';}finally{clearTimeout(timeout);delete form.dataset.sending;form.removeAttribute('aria-busy');button.disabled=false;label.textContent='Anfrage senden';}});
 })();
