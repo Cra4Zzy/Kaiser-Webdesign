@@ -1,0 +1,27 @@
+.showcase{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(48px,6vw,104px) clamp(18px,2vw,40px);padding-top:clamp(40px,5vw,90px)}
+.intro,.wide{grid-column:span 2}
+.intro{align-self:start;padding:2vw 4vw 0 0}
+.kw .intro h1{font-size:clamp(40px,5.5vw,106px)}
+.player{position:relative}
+.wide video{aspect-ratio:16/9}
+.player button{position:absolute;bottom:0;min-width:44px;min-height:48px;display:grid;place-items:center;font-size:14px}
+.player button:focus-visible{outline:3px solid var(--accent);outline-offset:1px;border-radius:14px}
+.player span{background:#071012dc;color:white;padding:7px 12px;border-radius:22px;line-height:20px}
+.player .sound{inset:0;width:100%;height:100%;justify-items:start;align-items:end;padding:10px}
+.sound[aria-pressed=true] span,.player button:hover span{background:var(--accent);color:#101719}
+.player .play{right:0;padding:10px}
+.reel figcaption{padding-top:20px}
+.reel .kw-label{margin-bottom:9px;font-size:11px}
+.kw .reel h2{font-size:clamp(24px,2vw,38px);letter-spacing:-.04em;line-height:1.09}
+.kw .reel p{font-size:clamp(16px,1.08vw,20px);margin-top:10px}
+@media(max-width:1000px){
+ .showcase{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .intro{padding:0}
+ .intro p{max-width:60ch}
+}
+@media(max-width:600px){
+ .showcase{display:block}
+ .reel{margin:44px auto 0}
+ .reel:not(.wide){max-width:min(100%,43svh)}
+ .kw .intro h1{font-size:11vw}
+}
