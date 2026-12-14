@@ -69,26 +69,11 @@
 <h2 id="step-nachweis">Was habe ich <em>schon absolviert?</em></h2>
 <p>Der persönliche Schulungspass sammelt bestätigte Schulungen, Unterweisungen und Prüfungen. Hier siehst du ein neues Konto vor dem ersten Eintrag. Übungsrunden bleiben im Lernverlauf.</p></div>
 <figure><a href="../assets/img/abbate-nachweis.webp" aria-label="Schulungspass vergrößern"><img src="../assets/img/abbate-nachweis.webp" alt="Schulungspass vor dem ersten bestätigten Nachweis" width="1112" height="470" loading="lazy"><span>Vergrößern ↗</span></a></figure></section>
-<section class="walk-row" aria-labelledby="step-buero">
+<section class="walk-row" id="abbate" aria-labelledby="step-buero">
 <div><span class="kw-label">Abbate / 06 &nbsp; Verwaltung</span>
-<h2 id="step-buero">Fällige Unterweisungen <em>im Blick.</em></h2>
-<p>Das Büro sieht, welche jährlichen Unterweisungen in den nächsten 30 Tagen anstehen. Über die Suche findet das Team das passende Konto, prüft den Zahlungsstatus und ruft Prüfungsergebnisse oder Zertifikate auf.</p></div>
+<h2 id="step-buero">Ergebnisse und <em>Nachweise.</em></h2>
+<p>Das Büro findet Teilnehmende über die Personen- oder Firmensuche und sieht, welche Unterweisungen in den nächsten 30 Tagen anstehen.</p><p>Über „Prüfungsergebnisse“ und „Zertifikate &amp; Abschlüsse“ kann das Team Ergebnisse einsehen und Zertifikate als PDF prüfen oder per E-Mail verschicken.</p></div>
 <figure><a href="../assets/img/abbate-buero.webp" aria-label="Verwaltung vergrößern"><img src="../assets/img/abbate-buero.webp" alt="Teilnehmerverwaltung mit anonymisiertem Beispielkonto" width="1496" height="932" loading="lazy"><span>Vergrößern ↗</span></a></figure></section></div>
-<section class="wrap kw-block kw-grid" id="abbate">
-<div><span class="kw-label">Fahrschule Abbate</span>
-<h2>Vom Ergebnis<br><em>zum Zertifikat.</em></h2>
-<p>Die Fahrschule bewertet die Ergebnisse und dokumentiert praktische Prüfungen separat. Das Team kann Zertifikate als PDF prüfen, per E-Mail verschicken oder gesammelt nach Namen herunterladen.</p></div>
-<div><div class="kw-demo">
-<small>Abbate / Schulungspass · Demo</small>
-<strong>Gabelstapler</strong>
-<div aria-live="polite">
-<div class="kw-line done"><span>01 &nbsp; Anmeldung</span><b>Erfasst</b></div>
-<div class="kw-line"><span>02 &nbsp; Prüfung</span><b>Offen</b></div>
-<div class="kw-line"><span>03 &nbsp; Zertifikat</span><b>Ausstehend</b></div>
-</div>
-<button type="button" id="simulate">Prüfung simulieren →</button>
-</div><p class="ab-note">Probiere den Ablauf mit Beispieldaten aus. Die Demo verschickt keine E-Mails.</p></div>
-</section>
 <section class="wrap kw-block" id="firmen">
 <span class="kw-label">Mögliche Anwendungen für dein Unternehmen</span><h2>Was kostet dein Team<br><em>jeden Tag Zeit?</em></h2>
 <div class="ab-cases"><details open><summary><span>01 / Handwerk</span><strong>Aufträge planen</strong></summary><div><h3>Wer fährt morgen zu welchem Kunden?</h3><p>Das Büro legt den Auftrag an und weist ihn einem Team zu. Vor Ort ergänzt das Team Fotos, Arbeitszeit und Material. Im Büro liegt anschließend der vollständige Einsatzbericht vor.</p></div></details>
@@ -133,21 +118,5 @@ function recalc(){
 example.addEventListener('input',recalc);
 recalc();
 zoom.addEventListener('click',event=>{if(event.target===zoom)zoom.close()});
-const simulate = document.getElementById('simulate');
-const rows = document.querySelectorAll('.kw-line');
-const stages = [
- ['Offen','Ausstehend','Prüfung simulieren →'],
- ['Bestanden','Bereit','Versand simulieren →'],
- ['Bestanden','Versendet','Demo neu starten ↻']
-];
-let stage = 0;
-simulate.addEventListener('click', () => {
- stage = (stage + 1) % stages.length;
- for (let n = 1; n <= 2; n++) {
-  rows[n].classList.toggle('done',stage >= n);
-  rows[n].querySelector('b').textContent = stages[stage][n-1];
- }
- simulate.textContent = stages[stage][2];
-});
 </script>
 </body></html>
