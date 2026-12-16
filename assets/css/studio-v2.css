@@ -121,8 +121,15 @@
 #config-packages .plan-row button{display:grid;gap:5px;text-align:left;background:#1a1b1e;border:1px solid #303135;border-radius:7px;padding:12px 9px;color:white;font:500 15px/1.2 'Kaiser Sans',Arial;cursor:pointer}
 #config-packages .plan-row button small{font-size:12px;color:#c0c1c6}
 #config-packages .plan-row button[aria-pressed=true]{border-color:#b38aff;color:#ceb5ff;background:#211e29}
-#config-packages .plan-note{font-size:13px;color:#bcbcc3;border-bottom:1px solid #343539;padding:14px 0;line-height:1.5}
-#config-packages .plan-note summary{cursor:pointer}
+#config-packages .plan-note{font-size:16px;color:#e4e4ea;border-bottom:1px solid #45454d;line-height:1.5}
+#config-packages .plan-note summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;min-height:54px;padding:14px 0;font-size:clamp(16px,1.05vw,19px);color:#fafafa;list-style:none}
+#config-packages .plan-note summary::-webkit-details-marker{display:none}
+#config-packages .plan-note summary strong{display:inline-flex;align-items:center;gap:10px;color:#ceb5ff;font-weight:700}
+#config-packages .plan-note summary strong:after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);margin-right:4px}
+#config-packages .plan-note[open] summary strong:after{transform:translateY(2px) rotate(225deg)}
+#config-packages .plan-note summary:hover strong{color:#fff;text-decoration:underline;text-underline-offset:4px}
+#config-packages .plan-note summary:focus-visible{outline:2px solid #ceb5ff;outline-offset:2px}
+#config-packages .plan-note[open]{padding-bottom:14px}
 #config-packages .plan-note ul{padding:12px 16px}
 #konfigurator #config-preview .preview-stage{border:1px solid #36373c;border-radius:10px;overflow:hidden}
 #konfigurator #config-preview .preview-tools{min-height:44px}
