@@ -24,15 +24,43 @@
 @media(prefers-reduced-motion:reduce),print{#kw-opening{display:none}}
 </style>
 <style>
-#aurelis{background:#090b0e;color:#f8faf9;padding-block:clamp(54px,6vw,108px);border-top:1px solid #ffffff24}
-#aurelis .aw-grid{display:grid;grid-template-columns:1fr 2fr;align-items:center;gap:5vw}
-#aurelis .eyebrow{color:#bdc2c7;margin-bottom:24px}
-#aurelis h2{font-size:clamp(50px,5.7vw,106px);line-height:.98;letter-spacing:-.055em;font-weight:400}
-#aurelis h2 em{color:#ebbe71;font-style:normal}
-#aurelis h2+p{margin:24px 0;color:#c3c9ce;max-width:38ch;line-height:1.55;font-size:clamp(16px,1.2vw,21px)}
-#aurelis .text-link{margin:0;min-height:44px;color:#f8faf9}
-#aurelis video{width:100%;height:auto;aspect-ratio:95/46;display:block;background:#050505;border-radius:12px}
-@media(max-width:800px){#aurelis .aw-grid{grid-template-columns:1fr;gap:20px}#aurelis br{display:none}#aurelis h2 em:before{content:' '}}
+#aurelis{background:#090b0e;color:#f8faf9;padding-block:clamp(54px,6vw,108px);border-top:1px solid #ffffff24;scroll-margin-top:65px}
+#aurelis .eyebrow{color:#c6cbd0;margin-bottom:16px}
+#aurelis h2{font-size:clamp(44px,5vw,94px);line-height:1;letter-spacing:-.055em;font-weight:400;margin:0 0 .52em}
+#aurelis h2 em{color:#ebc98e;font-style:normal}
+#aurelis .aw-site{overflow:hidden;background:#050609;border-radius:14px;border:1px solid #ffffff35;container-type:inline-size}
+#aurelis .aw-bar{height:40px;background:#1a1c20;display:grid;place-items:center;position:relative;color:#ddd;font:13px system-ui}
+#aurelis .aw-bar span{background:#292c31;border-radius:6px;padding:3px 0;width:40%;text-align:center}
+#aurelis .aw-bar:before{content:'';position:absolute;left:16px;background:#87888a;border-radius:50%;width:9px;height:9px;box-shadow:15px 0 #727478,30px 0 #616267}
+#aurelis .aw-view{position:relative;isolation:isolate;min-height:380px;aspect-ratio:2.16;display:flex;flex-direction:column;padding:0 5%;color:#fff}
+#aurelis video{position:absolute;right:0;top:0;width:78%;height:100%;object-fit:cover;z-index:-2}
+#aurelis .aw-view:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#050609 22%,#050609e8 30%,transparent 60%),linear-gradient(#000c,transparent 28%,transparent 70%,#0009)}
+#aurelis .aw-head,#aurelis .aw-links{display:flex;align-items:center;gap:3cqw}
+#aurelis .aw-head{justify-content:space-between;min-height:clamp(64px,7cqw,105px);border-bottom:1px solid #fff4}
+#aurelis .aw-logo{font:clamp(21px,2.1cqw,36px) Georgia,serif;letter-spacing:.23em}
+#aurelis button{background:none;color:inherit;cursor:pointer;padding:0;border:0;border-radius:0;font:500 clamp(15px,1.2cqw,20px)/1.3 system-ui;min-height:44px}
+#aurelis button:hover,#aurelis button[aria-current=true]{color:#ffda99}
+#aurelis button[aria-current=true]{text-decoration:underline;text-underline-offset:8px}
+#aurelis .aw-story{margin:auto 0;padding:24px 0 5%}
+#aurelis h3{margin:0;color:white;font:400 clamp(46px,6.1cqw,112px)/.97 Georgia,serif;letter-spacing:-.045em}
+#aurelis h3 i{color:#edce9a;font:italic 1em Georgia,serif;line-height:1.04}
+#aurelis .aw-next{border:1px solid #edce9a99;border-radius:50px;padding:0 1.4em;margin-top:3cqw;height:4cqw}
+#aurelis .aw-next:after{content:'⟶';margin-left:1em}
+#aurelis .aw-toggle{position:absolute;right:5%;bottom:6%;border-radius:50%;border:1px solid #ffffff80;width:44px;height:44px;background:#0006;display:grid;place-items:center}
+#aurelis .aw-toggle:before{content:'';border-left:11px solid;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+#aurelis .aw-toggle.playing:before{border:0;border-inline:3px solid;width:11px;height:14px;box-sizing:border-box;margin:0}
+@container(max-width:680px){
+ #aurelis .aw-view{aspect-ratio:auto;min-height:clamp(500px,133cqw,630px)}
+ #aurelis video{top:12%;width:100%;height:61%}
+ #aurelis .aw-view:before{background:linear-gradient(#050609 12%,#050609ab 20%,transparent 33%,transparent 43%,#050609 73%)}
+ #aurelis .aw-head{flex-direction:column;gap:0;padding:15px 0 3px}
+ #aurelis .aw-links{width:100%;justify-content:space-evenly}
+ #aurelis .aw-story{margin-top:auto;margin-bottom:0;padding:0 0 26px}
+ #aurelis h3{font-size:clamp(36px,11cqw,54px)}
+ #aurelis .aw-next{margin-top:20px;padding:0 12px}
+ #aurelis .aw-toggle{bottom:26px}
+ #aurelis button{font-size:14px}
+}
 </style>
 <link rel="stylesheet" href="assets/css/home-sections.css?v=1">
 <link rel="stylesheet" href="assets/css/studio-v2.css?v=plan-link-1">
@@ -189,44 +217,80 @@
 </div></div></section>
 <section class="motion-showcase dark" id="aurelia" aria-labelledby="motion-heading"><div class="wrap"><div class="motion-head"><div><p class="eyebrow">AURELIA YACHTS / FREIES KONZEPT</p><h2 id="motion-heading">Eine Yachtmarke.<br><em>Wie ein Film erzählt.</em></h2></div><div class="motion-intro"><p>Aurelia ist ein freies Konzept für eine fiktive Yachtmarke. Die Seite beginnt mit einer Einladung. Danach steuert dein Scrollen die Filmszenen, vom Atelier bis aufs offene Meer.</p><button type="button" class="text-link" data-open-project="yacht">Showcase ansehen <span aria-hidden="true">↗</span></button></div></div><button class="motion-stage" type="button" data-open-project="yacht" aria-label="Aurelia Yachts Scroll-Showcase im Detail ansehen"><picture class="motion-stage-picture"><img src="assets/references/aurelia-website-original-1903x942.png" alt="Original-Screenshot der Aurelia-Yachten-Website mit der Überschrift Eine Welt jenseits der Küstenlinie." width="1903" height="942" loading="lazy" decoding="async"></picture><span class="motion-stage-bottom"><span class="motion-stage-label"><b>Aurelia Yachts</b><small>Editorial Design · Scroll-Erlebnis</small></span><span class="motion-stage-open">Showcase öffnen <i aria-hidden="true">↗</i></span></span></button><div class="motion-notes" aria-label="Prinzip der Scroll-Animation"><article><span>01</span><h3>Scroll steuert die Szene.</h3><p>Der Scrollweg wird zur Timeline. Inhalte reagieren kontrolliert auf die Bewegung statt einfach nur einzublenden.</p></article><article><span>02</span><h3>Bewegung führt den Blick.</h3><p>Zoom, Perspektive und Übergänge setzen die wichtigen Momente in Szene und halten den Nutzer im Flow.</p></article><article><span>03</span><h3>Story statt Effekt.</h3><p>Animation hat eine Aufgabe: Das Produkt verständlicher, hochwertiger und erinnerbarer zu präsentieren.</p></article></div></div></section>
 <section class="dark" id="aurelis" aria-labelledby="aurelis-title">
- <div class="wrap aw-grid">
-  <div class="aw-copy">
-   <p class="eyebrow">AURELIS / FREIES KONZEPT</p>
-   <h2 id="aurelis-title">Zeit im<br><em>Detail.</em></h2>
-   <p>Vom blauen Zifferblatt bis ins Uhrwerk. In einer durchgehenden Kamerafahrt zeigt sich, was beim Blick auf die Zeit verborgen bleibt.</p>
-   <button class="text-link" type="button" aria-controls="aurelis-film">Film abspielen</button>
+ <div class="wrap">
+  <p class="eyebrow">Aurelis / Freies Website-Konzept</p>
+  <h2 id="aurelis-title">Zeit im <em>Detail.</em></h2>
+  <div class="aw-site">
+   <div class="aw-bar" aria-hidden="true"><span>Aurelis – Uhren</span></div>
+   <div class="aw-view">
+    <video id="aurelis-film" muted playsinline loop preload="none" width="1920" height="1080" aria-label="Nahaufnahmen der Submariner und des Uhrwerks" poster="assets/aurelis/start.webp">
+     <source media="(max-width: 800px)" src="assets/aurelis/mobile.mp4" type="video/mp4">
+     <source src="assets/aurelis/desktop.mp4" type="video/mp4">
+    </video>
+    <div class="aw-head">
+     <span class="aw-logo">AURELIS</span>
+     <div class="aw-links" role="group" aria-label="Uhr entdecken">
+      <button type="button" aria-current="true">Modell</button>
+      <button type="button">Zifferblatt</button>
+      <button type="button">Uhrwerk</button>
+     </div>
+    </div>
+    <div class="aw-story">
+     <h3><span>Submariner</span><br><i>Date</i></h3>
+     <button class="aw-next" type="button">Details entdecken</button>
+    </div>
+    <button class="aw-toggle" type="button" aria-controls="aurelis-film" aria-label="Film abspielen"></button>
+   </div>
   </div>
-  <video id="aurelis-film" muted playsinline loop preload="none" width="1520" height="736" aria-label="Aurelis – Nahaufnahmen einer Armbanduhr und ihres Uhrwerks" poster="assets/img/aurelis-sequenz.webp" src="assets/video/aurelis-sequenz.mp4"></video>
  </div>
 </section>
 <script>
 (()=>{
- const section=document.getElementById('aurelis');
- const film=section.querySelector('video');
- const button=section.querySelector('button');
+ const root=document.getElementById('aurelis'),film=root.querySelector('video');
+ const buttons=[...root.querySelectorAll('.aw-links button')],next=root.querySelector('.aw-next'),toggle=root.querySelector('.aw-toggle');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- let visible=false,manual=null;
- function sync(){
-  if(!visible||document.hidden||!(manual??!reduced.matches)){film.pause();return;}
-  film.muted=true;
-  film.play().catch(()=>{if(film.paused)button.textContent='Film abspielen';});
+ const chapters=[[0,'Submariner','Date','Details entdecken'],[4.4,'Blau in','Gold gefasst','Zum Uhrwerk'],[14.65,'Im Takt','der Unruh','Zurück zum Modell']];
+ let active=0,visible=false,manual=null;
+ function update(){
+  const t=film.currentTime;
+  const i=t>=19.65?0:t>=chapters[2][0]?2:t>=chapters[1][0]?1:0;
+  if(active===i)return;
+  active=i;
+  buttons.forEach((b,j)=>b.setAttribute('aria-current',String(i===j)));
+  const [,title,accent,label]=chapters[i];
+  root.querySelector('h3 span').textContent=title;
+  root.querySelector('h3 i').textContent=accent;
+  next.textContent=label;
+  if(!reduced.matches)root.querySelector('h3').animate?.([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:420});
  }
- film.addEventListener('playing',()=>button.textContent='Film pausieren');
- film.addEventListener('pause',()=>button.textContent='Film abspielen');
- button.addEventListener('click',()=>{
-  manual=film.paused;
-  visible=true;
-  sync();
- });
+ function controls(){
+  toggle.classList.toggle('playing',!film.paused);
+  toggle.setAttribute('aria-label',film.paused?'Film abspielen':'Film pausieren');
+ }
+ function sync(){
+  if(!visible||document.hidden||!(manual??!reduced.matches)){film.pause();return}
+  film.muted=true;
+  film.play().catch(controls);
+ }
+ function jump(i){
+  if(!film.readyState)film.preload='auto';
+  film.currentTime=chapters[i][0]+.05;
+  update();
+ }
+ buttons.forEach((b,i)=>b.onclick=()=>jump(i));
+ next.onclick=()=>jump((active+1)%chapters.length);
+ toggle.onclick=()=>{manual=film.paused;visible=true;sync()};
+ film.addEventListener('timeupdate',update);
+ film.addEventListener('playing',controls);
+ film.addEventListener('pause',controls);
  document.addEventListener('visibilitychange',sync);
  reduced.addEventListener?.('change',()=>{manual=null;sync()});
  if('IntersectionObserver' in window){
-  const observer=new IntersectionObserver(([entry])=>{
+  new IntersectionObserver(([entry])=>{
    visible=entry.isIntersecting&&entry.intersectionRatio>=.2;
    sync();
-  },{threshold:[0,.2]});
-  observer.observe(film);
- }
+  },{threshold:[0,.2]}).observe(film);
+ }else{visible=true;sync()}
 })();
 </script>
 
