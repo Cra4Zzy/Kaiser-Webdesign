@@ -224,8 +224,8 @@
    <div class="aw-bar" aria-hidden="true"><span>Aurelis – Uhren</span></div>
    <div class="aw-view">
     <video id="aurelis-film" muted playsinline loop preload="none" width="1920" height="1080" aria-label="Nahaufnahmen der Submariner und des Uhrwerks" poster="assets/aurelis/start.webp">
-     <source media="(max-width: 800px)" src="assets/aurelis/mobile.mp4" type="video/mp4">
-     <source src="assets/aurelis/desktop.mp4" type="video/mp4">
+     <source media="(max-width: 800px)" src="assets/aurelis/mobile.mp4?v=motion2" type="video/mp4">
+     <source src="assets/aurelis/desktop.mp4?v=motion2" type="video/mp4">
     </video>
     <div class="aw-head">
      <span class="aw-logo">AURELIS</span>
@@ -249,11 +249,11 @@
  const root=document.getElementById('aurelis'),film=root.querySelector('video');
  const buttons=[...root.querySelectorAll('.aw-links button')],next=root.querySelector('.aw-next'),toggle=root.querySelector('.aw-toggle');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- const chapters=[[0,'Submariner','Date','Details entdecken'],[4.4,'Blau in','Gold gefasst','Zum Uhrwerk'],[14.65,'Im Takt','der Unruh','Zurück zum Modell']];
+ const chapters=[[0,'Submariner','Date','Details entdecken'],[4.4,'Blau in','Gold gefasst','Zum Uhrwerk'],[13.55,'Im Takt','der Unruh','Zurück zum Modell']];
  let active=0,visible=false,manual=null;
  function update(){
   const t=film.currentTime;
-  const i=t>=19.65?0:t>=chapters[2][0]?2:t>=chapters[1][0]?1:0;
+  const i=t>=18.44?0:t>=chapters[2][0]?2:t>=chapters[1][0]?1:0;
   if(active===i)return;
   active=i;
   buttons.forEach((b,j)=>b.setAttribute('aria-current',String(i===j)));
