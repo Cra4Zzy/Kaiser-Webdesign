@@ -25,8 +25,12 @@
 </style>
 <style>
 #aurelis{background:#090b0e;color:#f8faf9;padding-block:clamp(54px,6vw,108px);border-top:1px solid #ffffff24;scroll-margin-top:65px}
-#aurelis .eyebrow{color:#c6cbd0;margin-bottom:16px}
-#aurelis h2{font-size:clamp(44px,5vw,94px);line-height:1;letter-spacing:-.055em;font-weight:400;margin:0 0 .52em}
+#aurelis .aw-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center;gap:5vw}
+#aurelis .eyebrow{color:#ebc98e;margin:0 0 22px;font-size:clamp(13px,.9vw,16px);text-transform:uppercase;letter-spacing:.08em}
+#aurelis .aw-copy h2+p{font-size:clamp(17px,1.22vw,22px);line-height:1.55;max-width:39ch;color:#cbd0d5;margin:0}
+@media(min-width:1051px){#aurelis h2 em{display:block}}
+@media(max-width:1050px){#aurelis .aw-grid{grid-template-columns:minmax(0,1fr);gap:30px}#aurelis .aw-copy h2+p{max-width:64ch}}
+#aurelis h2{font-size:clamp(42px,5.4vw,98px);line-height:1;letter-spacing:-.055em;font-weight:400;margin:0 0 .52em}
 #aurelis h2 em{color:#ebc98e;font-style:normal}
 #aurelis .aw-site{overflow:hidden;background:#050609;border-radius:14px;border:1px solid #ffffff35;container-type:inline-size}
 #aurelis .aw-bar{height:40px;background:#1a1c20;display:grid;place-items:center;position:relative;color:#ddd;font:13px system-ui}
@@ -49,7 +53,7 @@
 #aurelis .aw-toggle{position:absolute;right:5%;bottom:6%;border-radius:50%;border:1px solid #ffffff80;width:44px;height:44px;background:#0006;display:grid;place-items:center}
 #aurelis .aw-toggle:before{content:'';border-left:11px solid;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
 #aurelis .aw-toggle.playing:before{border:0;border-inline:3px solid;width:11px;height:14px;box-sizing:border-box;margin:0}
-@container(max-width:680px){
+@container(max-width:560px){
  #aurelis .aw-view{aspect-ratio:auto;min-height:clamp(500px,133cqw,630px)}
  #aurelis video{top:12%;width:100%;height:61%}
  #aurelis .aw-view:before{background:linear-gradient(#050609 12%,#050609ab 20%,transparent 33%,transparent 43%,#050609 73%)}
@@ -217,9 +221,12 @@
 </div></div></section>
 <section class="motion-showcase dark" id="aurelia" aria-labelledby="motion-heading"><div class="wrap"><div class="motion-head"><div><p class="eyebrow">AURELIA YACHTS / FREIES KONZEPT</p><h2 id="motion-heading">Eine Yachtmarke.<br><em>Wie ein Film erzählt.</em></h2></div><div class="motion-intro"><p>Aurelia ist ein freies Konzept für eine fiktive Yachtmarke. Die Seite beginnt mit einer Einladung. Danach steuert dein Scrollen die Filmszenen, vom Atelier bis aufs offene Meer.</p><button type="button" class="text-link" data-open-project="yacht">Showcase ansehen <span aria-hidden="true">↗</span></button></div></div><button class="motion-stage" type="button" data-open-project="yacht" aria-label="Aurelia Yachts Scroll-Showcase im Detail ansehen"><picture class="motion-stage-picture"><img src="assets/references/aurelia-website-original-1903x942.png" alt="Original-Screenshot der Aurelia-Yachten-Website mit der Überschrift Eine Welt jenseits der Küstenlinie." width="1903" height="942" loading="lazy" decoding="async"></picture><span class="motion-stage-bottom"><span class="motion-stage-label"><b>Aurelia Yachts</b><small>Editorial Design · Scroll-Erlebnis</small></span><span class="motion-stage-open">Showcase öffnen <i aria-hidden="true">↗</i></span></span></button><div class="motion-notes" aria-label="Prinzip der Scroll-Animation"><article><span>01</span><h3>Scroll steuert die Szene.</h3><p>Der Scrollweg wird zur Timeline. Inhalte reagieren kontrolliert auf die Bewegung statt einfach nur einzublenden.</p></article><article><span>02</span><h3>Bewegung führt den Blick.</h3><p>Zoom, Perspektive und Übergänge setzen die wichtigen Momente in Szene und halten den Nutzer im Flow.</p></article><article><span>03</span><h3>Story statt Effekt.</h3><p>Animation hat eine Aufgabe: Das Produkt verständlicher, hochwertiger und erinnerbarer zu präsentieren.</p></article></div></div></section>
 <section class="dark" id="aurelis" aria-labelledby="aurelis-title">
- <div class="wrap">
-  <p class="eyebrow">Aurelis / Freies Website-Konzept</p>
-  <h2 id="aurelis-title">Zeit im <em>Detail.</em></h2>
+ <div class="wrap aw-grid">
+  <div class="aw-copy">
+   <p class="eyebrow">Startanimation für Websites</p>
+   <h2 id="aurelis-title">Zeit im <em>Detail.</em></h2>
+   <p>Schon beim Öffnen der Website gleitet die Kamera über das blaue Zifferblatt bis tief ins Uhrwerk. Noch vor dem ersten Klick sehen deine Besucher, wie viel Präzision in jedem Bauteil steckt.</p>
+  </div>
   <div class="aw-site">
    <div class="aw-bar" aria-hidden="true"><span>Aurelis – Uhren</span></div>
    <div class="aw-view">
