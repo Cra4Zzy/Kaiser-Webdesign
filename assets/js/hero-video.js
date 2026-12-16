@@ -11,9 +11,9 @@
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const compact = matchMedia('(max-width: 900px)');
-  const shortScreen = matchMedia('(max-width: 760px) and (max-height: 600px)');
+  const shortScreen = matchMedia('(max-width: 760px) and (max-height: 600px), (max-height:370px)');
   const saveData = Boolean(navigator.connection?.saveData);
-  const FPS = 30;
+  const FPS = 24;
   let enabled = !reduced.matches && !saveData;
   let ready = false;
   let failed = false;
@@ -30,31 +30,16 @@
   video.muted = true;
   video.playsInline = true;
   const clamp = n => Math.max(0, Math.min(1, n));
-  const running = () => enabled && !failed && visible && !document.hidden;
+  const running = () => enabled && !shortScreen.matches && !failed && visible && !document.hidden;
 
-  // Continuous, monotone timing: give the cube-to-website build more scroll
-  // distance, without abrupt speed changes at a chapter boundary.
-  const timeline = [
-    { scroll: 0, film: 0, slope: 1.375 },
-    { scroll: .16, film: .22, slope: 1.41 },
-    { scroll: .36, film: .51, slope: 1.03 },
-    { scroll: .92, film: .96, slope: .68 },
-    { scroll: 1, film: 1, slope: 0 }
-  ];
-  function filmProgress(progress) {
-    const p = clamp(progress);
-    const index = timeline.findIndex(point => point.scroll >= p);
-    if (index <= 0) return index === 0 ? 0 : 1;
-    const a = timeline[index - 1], b = timeline[index];
-    const span = b.scroll - a.scroll, t = (p - a.scroll) / span;
-    const t2 = t * t, t3 = t2 * t;
-    return (2 * t3 - 3 * t2 + 1) * a.film + (t3 - 2 * t2 + t) * span * a.slope
-      + (-2 * t3 + 3 * t2) * b.film + (t3 - t2) * span * b.slope;
+  // One frame per step, with a little room to read the finished website.
+  function filmProgress(p) {
+    return clamp(p / .94);
   }
 
   function seek() {
     if (!running() || !ready || video.seeking) return;
-    const time = Math.min(end, Math.round(filmProgress(position) * end * FPS) / FPS);
+    const time = position === 0 ? 0 : Math.min(end, (Math.round(filmProgress(position) * end * FPS) + .1) / FPS);
     // Seeking to the same time need not fire seeked, so never lock on it.
     if (Math.abs(time - video.currentTime) < 0.001 || time === requestedTime) return;
     requestedTime = time;
@@ -71,11 +56,12 @@
     if (!running()) { lastTick = 0; return; }
     const elapsed = lastTick ? Math.min(now - lastTick, 50) : 16.67;
     lastTick = now;
-    position += (target - position) * (1 - Math.exp(-elapsed / 170));
+    position += (target - position) * (1 - Math.exp(-elapsed / 92));
     if (Math.abs(target - position) < 0.00005) position = target;
     stage.style.setProperty('--hero-progress', position);
     const film = filmProgress(position);
-    chapter.textContent = film < .30 ? '01 / DEINE MARKE' : film < .72 ? '02 / ALLES GREIFT INEINANDER' : '03 / DEIN DIGITALER AUFTRITT';
+    const label = film < .27 ? 'Deine Marke' : film < .68 ? 'Bis ins Detail' : 'Dein digitaler Auftritt';
+    if (chapter.textContent !== label) chapter.textContent = label;
     seek();
     if (position !== target) schedule();
     else lastTick = 0;
@@ -95,20 +81,20 @@
     if (loaded || !enabled || shortScreen.matches) return;
     loaded = true;
     video.preload = 'auto';
-    video.src = `assets/video/kaiser-scroll-${mobileSource ? 'mobile' : 'desktop'}.mp4?v=20261026-clean-6`;
+    video.src = `assets/hero/kaiser-${mobileSource ? '960' : '1600'}.mp4`;
     video.load();
   }
 
   function sync() {
     section.classList.toggle('is-scrubbing', enabled && !failed && !shortScreen.matches);
-    section.classList.toggle('has-video', enabled && ready && !failed);
+    section.classList.toggle('has-video', enabled && !shortScreen.matches && ready && !failed);
     if (!running()) { cancelAnimationFrame(raf); raf = 0; lastTick = 0; }
     load();
     measure();
   }
 
   video.addEventListener('loadedmetadata', () => {
-    end = Math.max(0, video.duration - 1 / FPS);
+    end = Math.max(0, video.duration - .9 / FPS);
     requestedTime = -1;
   });
   video.addEventListener('loadeddata', () => { ready = true; sync(); });
@@ -117,7 +103,7 @@
     seek();
   });
   video.addEventListener('error', () => {
-    // Devices without a 4K decoder can still use the Full-HD film.
+    // Retry with the smaller encode before falling back to the poster.
     if (!mobileSource) {
       mobileSource = true; loaded = false; ready = false; requestedTime = -1;
       section.classList.remove('has-video'); load();
