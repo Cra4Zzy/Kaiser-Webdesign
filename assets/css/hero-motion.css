@@ -44,13 +44,19 @@
 
 
 /* The right edge of the movie is the edge of the composition. */
-.hero-media{inset:0 0 0 auto;width:min(62%,110svh);height:100%;pointer-events:none}
+.hero-scroll .hero-media{inset:0 0 0 auto!important;width:min(62%,105svh);height:100%;pointer-events:none;mask-image:none}
+.hero-scroll .hero-media::after{display:none}
+.hero-scroll .hero-media>.hero-video,.hero-scroll .hero-media>.hero-poster{object-fit:contain;background:transparent}
+.hero-scroll .hero-sticky{min-height:0}
+.hero-scroll .hero-media img,.hero-scroll .hero-media video{mask-image:linear-gradient(90deg,transparent,#000 9%),linear-gradient(180deg,transparent,#000 3%,#000 85%,transparent);mask-composite:intersect}
+.hero-scroll .hero-description p{max-width:40ch}
+.hero-scroll h1 em{color:var(--kaiser-lime)}
 .hero-media .hero-poster,.hero-media .hero-video{position:absolute;inset:0;width:100%;height:100%}
 .hero-media img,.hero-media video{width:100%;height:100%;object-fit:contain;object-position:right center;mask-image:linear-gradient(90deg,transparent,#000 9%);display:block}
 .hero-media .hero-video{opacity:0}
 .has-video .hero-video{opacity:1}
 .has-video .hero-poster{opacity:0}
-.hero-scroll .hero-bottom{left:0;right:0;font-size:clamp(13px,.9vw,16px)}
+.hero-scroll .hero-bottom{padding-top:10px;left:0;right:0;font-size:clamp(13px,.9vw,16px)}
 .hero-progress i{background:linear-gradient(90deg,var(--kaiser-lime),var(--kaiser-cyan),var(--kaiser-violet))}
 .hero-scroll:not(.is-scrubbing) .hero-chapter{visibility:hidden}
 .hero-controls a{min-height:44px}
@@ -74,7 +80,7 @@
  .hero-scroll .hero-bottom{bottom:10px}
 }
 @media(max-width:760px){
- .hero-scroll .hero-media{order:1;flex:1 1 0;min-height:0;inset:auto;width:100%;height:auto;margin-bottom:62px}
+ .hero-scroll .hero-media{order:1;flex:1 1 0;min-height:0;inset:auto!important;width:100%;height:auto;margin:0 0 70px}
  .hero-scroll .hero-content{padding-top:clamp(90px,12svh,124px)}
  .hero-scroll .hero-bottom{bottom:10px}
  .hero-chapter{font-size:13px}
@@ -95,3 +101,6 @@
  .hero-sticky{height:740px}
 }
 @media(max-height:370px) and (min-width:761px){.hero-sticky{height:410px}}
+
+@media(min-width:761px){.hero-scroll .hero-media>.hero-video,.hero-scroll .hero-media img{object-position:right center}}
+@media(max-width:760px){.hero-scroll .hero-content{order:0}.hero-scroll .hero-media{position:relative}.hero-scroll .hero-media>.hero-video,.hero-scroll .hero-media img{object-position:center}}
