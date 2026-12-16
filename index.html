@@ -84,7 +84,7 @@
 #aurelia h2 em{font-style:normal;color:#96e4e6}
 #aurelia h2+p{font-size:clamp(17px,1.22vw,22px);line-height:1.55;max-width:39ch;color:#cbd0d5;margin:0}
 #aurelia .text-link{color:white;font-size:clamp(16px,1.1vw,20px);margin:18px 0 0;min-height:44px}
-#aurelia .ay-run.active{padding-bottom:var(--travel)}
+#aurelia .ay-run.active::after{content:"";display:block;height:var(--travel)}
 #aurelia .active .ay-grid{position:sticky;top:var(--pin)}
 #aurelia .ay-run:not(.active) .ay-meter{display:none}
 @media(max-width:1050px){
