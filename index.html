@@ -83,6 +83,9 @@
 #aurelia h2{font-size:clamp(42px,4.6vw,90px);font-weight:400;line-height:1;letter-spacing:-.055em;margin:0 0 .45em}
 #aurelia h2 em{font-style:normal;color:#96e4e6}
 #aurelia h2+p{font-size:clamp(17px,1.22vw,22px);line-height:1.55;max-width:39ch;color:#cbd0d5;margin:0}
+#aurelia .ay-links{display:flex;flex-wrap:wrap;gap:0 clamp(14px,1.35vw,25px);margin-top:14px}
+#aurelia .ay-links button{color:#d0d6d9;font-size:clamp(15px,1.05vw,19px);min-height:44px;border-bottom:2px solid transparent}
+#aurelia .ay-links button:hover,#aurelia .ay-links button[aria-current="true"]{color:#96e4e6;border-color:currentColor}
 #aurelia .text-link{color:white;font-size:clamp(16px,1.1vw,20px);margin:18px 0 0;min-height:44px}
 #aurelia .ay-run.active::after{content:"";display:block;height:var(--travel)}
 #aurelia .active .ay-grid{position:sticky;top:var(--pin)}
@@ -250,13 +253,19 @@
   <div class="wrap ay-grid">
    <div class="ay-demo">
     <div class="ay-bar" aria-hidden="true"><span>Aurelia Yachts</span></div>
-    <video muted playsinline controls preload="none" width="1440" height="670" aria-label="Aurelia Yachts – vom Steg aufs offene Meer" poster="assets/aurelia/port.webp?v=sea17" src="assets/aurelia/voyage.mp4?v=sea17"></video>
+    <video muted playsinline controls preload="none" width="1280" height="596" aria-label="Aurelia Yachts – vom Entwurf bis aufs offene Meer" poster="assets/aurelia/atelier.webp" src="assets/aurelia/journey.mp4"></video>
     <div class="ay-meter" aria-hidden="true"><div></div></div>
    </div>
    <div class="ay-copy">
     <p class="eyebrow">Scrollanimation für Websites</p>
-    <h2 id="motion-heading">Vom Steg <em>aufs Meer.</em></h2>
-    <p>Bei Aurelia Yachts bestimmst du das Tempo. Beim Scrollen gehst du an Bord und begleitest die Yacht aufs offene Meer. Hältst du an, bleibt auch das Bild stehen.</p>
+    <h2 id="motion-heading">Vom Entwurf <em>aufs Meer.</em></h2>
+    <p>Beim Scrollen entsteht aus der Zeichnung eine Yacht. Schau dich im Salon um und begleite sie aus dem Hafen bis zum Horizont.</p>
+    <div class="ay-links" role="group" aria-label="Szene auswählen">
+     <button type="button" data-frame="0">Entwurf</button>
+     <button type="button" data-frame="103">Werft</button>
+     <button type="button" data-frame="345">Salon</button>
+     <button type="button" data-frame="496">Auf See</button>
+    </div>
     <button type="button" class="text-link" data-open-project="yacht">Showcase ansehen <span aria-hidden="true">↗</span></button>
    </div>
   </div>
@@ -268,19 +277,43 @@
  const video=run.querySelector('video'),meter=run.querySelector('.ay-meter div'),copy=run.querySelector('h2+p');
  const motion=matchMedia('(prefers-reduced-motion: reduce)'),intro=copy.textContent;
  let near=false,active=false,pin=0,travel=1,raf=0,frame=-1,goal=0,position=null;
+ const links=[...run.querySelectorAll('[data-frame]')];
+ let lastTime=0;
+ function mark(n){
+  const scene=n<92?0:n<300?1:n<390?2:3;
+  links.forEach((el,i)=>{if((el.getAttribute('aria-current')==='true')!==(i===scene))el.setAttribute('aria-current',String(i===scene))});
+ }
+ links.forEach(el=>el.addEventListener('click',()=>{
+  const n=Number(el.dataset.frame);
+  if(!active){
+   video.preload='auto';
+   video.currentTime=(n+.15)/24;
+   mark(n);
+   return;
+  }
+  const fraction=n/601;
+  const top=window.scrollY+run.getBoundingClientRect().top-pin+fraction*travel;
+  window.scrollTo({top,behavior:'instant'});
+  position=goal=fraction;
+  tick();
+ }));
+ video.addEventListener('timeupdate',()=>{if(!active)mark(video.currentTime*24)});
+ mark(0);
  function seek(){
   if(position===null||!active||video.seeking||video.readyState<1||!Number.isFinite(video.duration))return;
   const n=Math.round(position*(Math.round(video.duration*24)-1));
   if(n===frame)return;
-  frame=n;
+  frame=n;mark(n);
   video.currentTime=(n+.15)/24;
  }
- function draw(){
+ function draw(time){
   raf=0;
   if(!near||!active)return;
   goal=Math.max(0,Math.min(1,(pin-run.getBoundingClientRect().top)/travel));
-  if(position===null||Math.abs(goal-position)<.002||!near)position=goal;
-  else position+=(goal-position)*.19;
+  const dt=Math.max(1,Math.min(38,time-lastTime));
+  lastTime=time;
+  if(position===null||Math.abs(goal-position)<.00065||Math.abs(goal-position)>.45)position=goal;
+  else position+=(goal-position)*(1-Math.exp(-dt/195));
   meter.style.transform='scaleX('+position+')';
   if(position!==goal)tick();
   seek();
@@ -291,14 +324,15 @@
   if(copy.textContent!==intro)copy.textContent=intro;
   const h=grid.offsetHeight;
   pin=Math.max(84,Math.round((vh-h+72)/2));
-  travel=Math.round(Math.min(1900,Math.max(950,vh*1.65)));
+  travel=Math.round(Math.min(9800,Math.max(5100,vh*8.3)));
   active=!motion.matches&&h+88<=vh&&!video.error;
   run.style.setProperty('--pin',pin+'px');
   run.style.setProperty('--travel',travel+'px');
   run.classList.toggle('active',active);
   video.controls=!active&&!video.error;
+  video.playbackRate=active?1:.7;
   if(active){video.pause();frame=-1}
-  const msg=active?intro:'Bei Aurelia Yachts führt jede Scrollbewegung ein Stück weiter. Die Vorschau zeigt die Fahrt vom Steg bis aufs offene Meer.';
+  const msg=active?intro:'Bei Aurelia Yachts führt jede Scrollbewegung ein Stück weiter. Die Vorschau führt dich vom ersten Entwurf über die Werft und den Salon bis aufs offene Meer.';
   if(copy.textContent!==msg)copy.textContent=msg;
   tick();
  }
@@ -309,7 +343,8 @@
  addEventListener('scroll',tick,{passive:true});
  addEventListener('resize',layout);
  if(window.ResizeObserver)new ResizeObserver(layout).observe(grid);
- function enter(show){near=show;if(near){video.preload='auto';tick()}else video.pause()}
+ function enter(show){near=show;if(!near)position=null;
+  if(near){video.preload='auto';tick()}else video.pause()}
  if(window.IntersectionObserver)new IntersectionObserver(([e])=>enter(e.isIntersecting),{rootMargin:'650px 0px'}).observe(run);
  else enter(true);
  layout();
