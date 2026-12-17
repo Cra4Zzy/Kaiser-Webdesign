@@ -1,76 +1,78 @@
-const videos = [...document.querySelectorAll('.reel video')];
-const autoplayReels = new Set(videos.slice(0, 2));
-const visible = new Set();
-const stopped = new Set();
-
-function sync(video) {
-  if (document.hidden || !visible.has(video)) {
-    video.muted = true;
-    video.pause();
-  } else if (autoplayReels.has(video) && !stopped.has(video)) {
-    video.play().catch(() => { video.muted = true; });
-  }
-}
-
-const observer = new IntersectionObserver(entries => {
-  for (const entry of entries) {
-    const v = entry.target;
-    const minHeight = Math.min(entry.boundingClientRect.height, innerHeight) * .25;
-    if (entry.intersectionRect.height >= minHeight && entry.isIntersecting) visible.add(v);
-    else visible.delete(v);
-    sync(v);
-  }
-}, {threshold: Array.from({length: 21}, (_,i) => i/20)});
-
-for (const v of videos) {
-  const name = v.getAttribute('aria-label');
-  function button(cls) {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = cls;
-    b.append(document.createElement('span'));
-    v.parentElement.append(b);
-    return b;
-  }
-  const sound = v.hasAttribute('data-silent') ? null : button('sound');
-  const play = button('play');
-  function render() {
-    if (sound) {
-      sound.firstChild.textContent = v.muted ? 'Ton an' : 'Ton aus';
-      sound.setAttribute('aria-label', 'Ton für ' + name);
-      sound.setAttribute('aria-pressed', String(!v.muted));
-    }
-    play.firstChild.textContent = v.paused ? 'Start' : 'Pause';
-    play.setAttribute('aria-label', play.textContent + ' – ' + name);
-  }
-  v.controls = false;
-  v.muted = true;
-  if (!sound) {
-    v.style.cursor = 'pointer';
-    v.addEventListener('click', () => play.click());
-  } else sound.onclick = () => {
-    const enable = v.muted;
-    videos.forEach(other => { if (other !== v) other.muted = true; });
-    v.muted = !enable;
-    if (enable) {
-      stopped.delete(v);
-      v.play().catch(() => { v.muted = true; render(); });
-    }
-    render();
-  };
-  play.onclick = () => {
-    if (v.paused) {
-      stopped.delete(v);
-      v.play().catch(render);
-    } else {
-      stopped.add(v);
-      v.pause();
-    }
-  };
-  for (const event of ['play','pause','volumechange']) v.addEventListener(event,render);
-  render();
-  observer.observe(v);
-}
-document.addEventListener('visibilitychange', () => videos.forEach(sync));
-window.addEventListener('pagehide', () => videos.forEach(v => { v.muted = true; v.pause(); }));
-window.addEventListener('pageshow', () => videos.forEach(sync));
+(() => {
+ const all = sel => [...document.querySelectorAll(sel)];
+ const get = sel => document.querySelector(sel);
+ const buttons = all('[data-film]');
+ const clips = all('main video');
+ const filters = all('.filters button');
+ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+ const freeze = get('.freeze');
+ const dialog = get('dialog');
+ const player = dialog.querySelector('video');
+ const visible = new Set();
+ let paused = reduced.matches || Boolean(navigator.connection?.saveData);
+ let list = [], current = 0;
+ function sync(){
+   freeze.classList.toggle('off',paused);
+   freeze.textContent = paused ? 'Vorschau starten' : 'Vorschau pausieren';
+   clips.forEach(v=>{
+     v.muted = true;
+     if(!visible.has(v)||document.hidden||paused||dialog.open||v.closest('[hidden]')) v.pause();
+     else if(v.paused) v.play().catch(()=>{});
+   });
+ }
+ const observer = new IntersectionObserver(entries=>{
+   for(const e of entries){
+     if(e.isIntersecting&&e.intersectionRatio>=.18) visible.add(e.target);
+     else visible.delete(e.target);
+   }
+   sync();
+ },{threshold:[0,.18]});
+ clips.forEach(v=>observer.observe(v));
+ freeze.hidden = false;
+ freeze.onclick=()=>{paused=!paused;sync()};
+ reduced.addEventListener('change',()=>{paused=reduced.matches;sync()});
+ document.addEventListener('visibilitychange',()=>{
+   if(document.hidden) player.pause();
+   sync();
+ });
+ window.addEventListener('pageshow',sync);
+ get('.filters').hidden=false;
+ filters.forEach((b,i)=>b.onclick=()=>{
+   filters.forEach(el=>el.setAttribute('aria-pressed',String(el===b)));
+   all('figure').forEach(el=>el.hidden=i!==0&&!el.dataset.client.includes(b.textContent));
+   sync();
+ });
+ function show(index){
+   current=(index+list.length)%list.length;
+   const source=list[current].querySelector('video');
+   player.pause();
+   player.poster=source.poster;
+   player.src=source.src;
+   player.muted=source.hasAttribute('data-silent');
+   get('#film-title').textContent=source.getAttribute('aria-label')+(player.muted?' · Ohne Ton':'');
+   player.play().catch(()=>{});
+ }
+ buttons.forEach(b=>b.onclick=()=>{
+   const v=b.querySelector('video');
+   if(!dialog.showModal){location.href=v.src;return}
+   list=all('figure:not([hidden]) .preview');
+   if(b.classList.contains('screen')) list=all('.preview');
+   get('.prev').hidden=get('.next').hidden=list.length<2;
+   dialog.showModal();
+   sync();
+   show(list.findIndex(el=>el.dataset.film===b.dataset.film));
+ });
+ get('.close').onclick=()=>dialog.close();
+ get('.prev').onclick=()=>show(current-1);
+ get('.next').onclick=()=>show(current+1);
+ dialog.addEventListener('keydown',e=>{
+   if(e.target===player)return;
+   if(e.key==='ArrowLeft')show(current-1);
+   if(e.key==='ArrowRight')show(current+1);
+ });
+ dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+ dialog.onclose=()=>{
+   player.pause();player.removeAttribute('src');player.load();sync();
+ };
+ sync();
+})();
