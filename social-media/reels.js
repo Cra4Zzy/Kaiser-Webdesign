@@ -2,7 +2,7 @@
  const all = sel => [...document.querySelectorAll(sel)];
  const get = sel => document.querySelector(sel);
  const buttons = all('[data-film]');
- const clips = all('main video');
+ const clips = all('.screen:last-child video');
  const filters = all('.filters button');
  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
  const freeze = get('.freeze');
